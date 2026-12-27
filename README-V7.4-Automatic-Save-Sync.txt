@@ -1,4 +1,4 @@
-V7.4 TEST PLAN – AUTOMATIC SAVE & SYNC
+V7.4.2 TEST PLAN – AUTOMATIC SAVE & SYNC
 
 TEST ONLY WITH SYNC TEST FACTORY.
 
@@ -18,7 +18,7 @@ B. AUTOMATIC CLOUD UPLOAD
 C. AUTOMATIC CLOUD PULL
 1. Make and auto-sync an edit on mobile.
 2. On laptop, open the app, sign in, and reconnect Drive if needed.
-3. Confirm the app checks the active audit and safely retrieves the newer cloud version only when laptop has no local changes since baseline.
+3. Sign-in performs a safe pull-only comparison: it may retrieve a newer cloud version only when laptop has no local changes since baseline. It never uploads local changes as a side effect of sign-in.
 4. Verify the edit appears.
 
 D. CONFLICT PROTECTION
@@ -43,10 +43,12 @@ PASS CRITERIA
 Do not use live factory audit data until all sections pass.
 
 
-V7.4.1 SAFETY CORRECTION
-- Drive connection test now only locates V7_App_Data and creates/reads/deletes a temporary test file. It does not start Sync Now.
-- Google sign-in may start a safe comparison only after a previously authorised app folder is reconnected.
-- Safe comparison restores a cloud snapshot automatically only when the local version matches its shared baseline and has no local dirty marker. If both sides changed, it reports CONFLICT and performs no upload or restore.
+V7.4.2 SIGN-IN SAFETY CORRECTION
+- Drive connection test only locates V7_App_Data and creates/reads/deletes a temporary test file. It does not start Sync Now.
+- Google sign-in performs a pull-only comparison when a previously authorised app folder is reconnected. It never uploads local changes.
+- If local changes exist but cloud is unchanged, the local copy is preserved and no upload occurs during sign-in.
+- If both local and cloud changed since baseline, it reports CONFLICT and performs no upload or restore.
+- A newer cloud snapshot is restored only when local data matches the shared baseline and has no dirty marker.
 - Manual Restore from the cloud backup list still asks for confirmation.
-- Automatic local save and 30-second debounced cloud upload remain.
+- Automatic local save and 30-second debounced cloud upload after a saved edit remain.
 - Keep using SYNC TEST FACTORY until all two-device tests pass. Export both device versions before deployment.

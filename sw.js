@@ -1,4 +1,4 @@
-const CACHE_NAME = 'social-audit-comprehensive-v7-4-1-safe-auto-sync';
+const CACHE_NAME = 'social-audit-comprehensive-v7-4-2-signin-safe-auto-retrieval';
 const APP_SHELL = ['./', './index.html', './drive-sync.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
