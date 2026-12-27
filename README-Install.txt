@@ -1,72 +1,66 @@
-SOCIAL AUDIT COMPREHENSIVE CHECKLIST
-GitHub Pages repository package
+SOCIAL AUDIT COMPREHENSIVE CHECKLIST – V7.3.0
+Complete GitHub Pages deployment package
 
-REVISED BUILD
-This revision addresses the requested corrections:
-1. The 12-month audit scope generates month options for the three sampled-month dropdowns. Each sampled month has a classification dropdown: Recent Month, Peak Month, Non-Peak Month, or Random Month.
-2. Checklist entry fields, auditor remarks, and evidence panels remain hidden until Yes or Partial Yes is selected. This also applies to Dormitory and the four independent information sections.
-3. Auditor Remarks appear after the question's entry fields.
-4. Q42 generates 12 monthly entries for ESI and 12 for EPF based on the audit scope.
-5. Q72 and Dormitory D8 allow additional equipment entries.
-6. Free-text checklist fields use wrapping text areas so entered content remains visible.
-7. Dormitory questions include the entry fields specified in the supplied Word checklist.
-8. Youngest Employee Date of Joining and Date of Birth use date pickers; ages are calculated against Date of Joining and Audit Start Date.
-9. Camera-captured document pages can be reviewed and removed before conversion. Click “Convert to PDF & Upload” to combine the captured pages, in order, into one PDF evidence file. A single captured page also becomes a one-page PDF.
-10. Files selected through Choose File are attached in their original format and are not converted.
+WHAT IS INCLUDED
+- Complete existing Social Audit Comprehensive Checklist interface and question set.
+- Existing local/offline audit storage, evidence attachments, camera/photo-document workflow, evidence gallery, response summary, print/PDF controls, and audit manager.
+- Google Drive sign-in, folder selection, connection test, manual snapshot upload, cloud backup listing, restore, and guarded Sync Now workflow.
+- Google Drive code is now isolated in drive-sync.js, separate from the main checklist script. This prevents a checklist-side runtime exception from silently preventing the cloud controls from registering.
+- Capture-phase tap diagnostics provide immediate visible feedback for Find cloud backups and Sync Now.
+- Updated service-worker cache version includes drive-sync.js and removes older app-shell caches on activation.
 
-INSTALLATION
-1. Extract this ZIP file.
-2. Create a new public GitHub repository named Social_Audit_Comprehensive_Checklist_Sync.
-3. Upload all files and folders from this package into the repository root (not the enclosing folder).
-4. Open repository Settings > Pages.
-5. Select Deploy from a branch, choose main and /(root), then Save.
-6. Open the published GitHub Pages URL.
+IMPORTANT SAFETY STATUS
+This is a troubleshooting/rebuild package, not a certified production release. The JavaScript and package structure have been syntax/integrity checked, but real mobile Google OAuth, Drive access, backup/restore, and simultaneous-edit conflict protection must still be tested on your devices. Do not use this build for confidential/live factory audits until those tests pass. Keep using the SYNC TEST FACTORY demo audit.
 
-DATA AND PRIVACY – CURRENT STAGE
-- This repository package is the checklist frontend only. Google Drive synchronisation has not yet been connected.
-- Until the sync integration stage is completed, audit data and evidence remain stored locally in the browser/device.
-- Use JSON backup and restore to move or protect audit data.
-- GitHub Pages is public static hosting; anyone with the URL can open the application. Do not enter live confidential audit information until the private Google Drive sync layer is integrated and tested.
+GITHUB DEPLOYMENT – NEW TEST REPOSITORY
+1. Download and extract this ZIP on your computer.
+2. Open your V7 test repository: https://github.com/nextgenexcellence/Social_Audit_Comprehensive_Checklist_V7_Test
+3. In the repository, replace the existing files with ALL files and folders from this ZIP. Upload to the repository root, not inside an extra enclosing folder.
+4. Confirm these files are at the root: index.html, drive-sync.js, sw.js, manifest.webmanifest, README-Install.txt, and the README notes. Confirm icons/icon-192.png and icons/icon-512.png are present.
+5. Commit the changes to the main branch.
+6. Open Settings → Pages and confirm Deploy from a branch, main, /(root).
+7. Wait for the Pages deployment to finish.
 
-TESTING NOTE
-The inline JavaScript has been syntax-checked. Please test the complete workflow in your target desktop and mobile browsers before using this build for live audits, especially large evidence uploads, PDF printing, and backup restoration.
+PUBLISHED TEST URL
+https://nextgenexcellence.github.io/Social_Audit_Comprehensive_Checklist_V7_Test/
 
+MOBILE REFRESH AFTER DEPLOYMENT
+- Close the installed app/tab fully.
+- Reopen the test URL above in the browser.
+- If the old page remains, use the browser's site settings to clear only the cached website files for this test site, then reopen. Do NOT clear site data/storage: that can remove local audit data.
+- Confirm the heading says V7.3.0 – Isolated Drive Module.
 
-Repository files required at the root:
-- index.html
-- manifest.webmanifest
-- sw.js
-- README-Install.txt
-- icons/icon-192.png
-- icons/icon-512.png
+GOOGLE CLOUD SETTINGS
+Use the same existing OAuth Web Client ID, restricted API key, and numeric Project Number already configured for the GitHub Pages origin https://nextgenexcellence.github.io. Do not share credentials, access tokens, or secrets in chat.
+- OAuth authorized JavaScript origin: https://nextgenexcellence.github.io
+- API key website referrer must include: https://nextgenexcellence.github.io/*
+- Required APIs: Google Drive API and Google Picker API.
+- Scope used: https://www.googleapis.com/auth/drive.file
 
+TEST ORDER – DEMO AUDIT ONLY
+1. Open SYNC TEST FACTORY on laptop. Verify local checklist and evidence are present.
+2. Sign in, select the existing Social_Audit_Sync_Data parent folder if prompted, then run Test create/read/delete.
+3. Find cloud backups. It should immediately show a tap-received message, then list snapshots or a visible error.
+4. On the second device, open the same test URL, sign in, select the same parent Drive folder if prompted, and run the connection test.
+5. Confirm both devices can list the cloud snapshots. Do not assume a device has a sync baseline merely because it can list backups.
+6. Test one-way laptop edit → Sync Now → mobile Sync Now/restore; then test mobile edit → Sync Now → laptop Sync Now/restore. Confirm evidence is preserved.
+7. Test simultaneous edits to the same response on both devices without syncing either one first. Sync one device, then attempt Sync Now on the other. Expected: CONFLICT; no upload or restore; both local and cloud versions remain preserved.
+8. Repeat with roles reversed. Do not proceed to live audits unless both directions reliably block the conflict.
 
-LATEST UPDATE – REPEATING ROW SERIAL NUMBERS
-- Point 19 shift rows are numbered Shift No. 1, Shift No. 2, etc., based on the selected shift count.
-- Repeating rows in Points 23, 24, 30, 33, 39, 45, 57–62, 66–68, 79, 80, 86 and 87 show serial numbers and renumber after rows are added or removed.
-- Points 48, 51, 52, 53 and 54 show Meeting No. for each meeting.
-- Point 71 and Dormitory Point D7 show Drill No. for each drill.
-- Point 72 and Dormitory Point D8 display fire-safety equipment as individual numbered items, one below another. Additional equipment can still be added.
-- Certification Details displays a serial number for each certification entry.
+CONFLICT SAFETY
+The Sync Now workflow compares the local version and cloud version with a per-device baseline and checks a conservative local-edit marker. If both sides appear changed, it must stop and report CONFLICT without uploading or restoring. This still requires real two-device validation. Do not manually restore or upload during the simultaneous-edit test.
 
-After replacing the files in GitHub, refresh the application. The service worker cache version has been updated to help browsers load the new version.
+DATA PROTECTION
+- Do not delete Drive snapshots during testing.
+- Do not clear browser site data/storage; this may erase locally stored audits and evidence.
+- Keep a separate local JSON export of the demo audit before restore tests.
+- GitHub Pages is public static hosting. Anyone with the URL can load the app; do not store confidential audit information in the app until your access and privacy design is independently validated.
 
-
-LATEST UPDATE – CLEAR ENTRIES FIX (v4)
-- Clear all entries now removes the active factory audit's per-audit localStorage snapshot and IndexedDB record before reloading the blank checklist.
-- This fixes the previous issue where the old per-audit snapshot was restored after clearing.
-- The reset also clears generated/dynamic rows, final remarks, dropdowns, and captured evidence by rebuilding the blank page.
-- Other factory audits in the Factory Audit Manager are not deleted.
-- Service worker cache updated to v4 so the browser can fetch the corrected app.
-
-
-LATEST UPDATE – CLEAR ALL ENTRIES FIX (v5)
-- Clear operation now suppresses visibility/pagehide autosave while clearing.
-- Removes the active audit localStorage snapshots and IndexedDB record.
-- Removes the legacy IndexedDB "current" record when clearing the default audit, preventing migration from restoring old entries.
-- Service worker cache version updated to v5.
-
-LATEST UPDATE – CLEAR ALL ENTRIES (VERSION 6)
-- Clear All now resets every editable input, select and textarea across the entire checklist, including question-specific details, dynamic/repeating rows, monthly tables, final remarks and evidence controls.
-- It clears the active factory audit's localStorage and IndexedDB snapshots and resets the visible form before reload.
-- The service worker cache is version 6 and now prefers the latest online GitHub Pages files, falling back to cached files only when offline.
+PACKAGE CONTENTS
+- index.html – complete checklist application
+- drive-sync.js – isolated Google Drive module
+- sw.js – updated offline cache and activation logic
+- manifest.webmanifest – PWA metadata
+- icons/ – application icons
+- README-Install.txt – this guide
+- README-V7-Google-Drive-Test.txt and README-V7-Sync-Stage2.txt – retained historical notes
