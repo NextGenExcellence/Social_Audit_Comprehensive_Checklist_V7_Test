@@ -1,66 +1,51 @@
-SOCIAL AUDIT COMPREHENSIVE CHECKLIST – V7.3.0
-Complete GitHub Pages deployment package
+SOCIAL AUDIT COMPREHENSIVE CHECKLIST – V7.4
+AUTOMATIC SAVE & SYNC – COMPLETE GITHUB PAGES PACKAGE
 
-WHAT IS INCLUDED
-- Complete existing Social Audit Comprehensive Checklist interface and question set.
-- Existing local/offline audit storage, evidence attachments, camera/photo-document workflow, evidence gallery, response summary, print/PDF controls, and audit manager.
-- Google Drive sign-in, folder selection, connection test, manual snapshot upload, cloud backup listing, restore, and guarded Sync Now workflow.
-- Google Drive code is now isolated in drive-sync.js, separate from the main checklist script. This prevents a checklist-side runtime exception from silently preventing the cloud controls from registering.
-- Capture-phase tap diagnostics provide immediate visible feedback for Find cloud backups and Sync Now.
-- Updated service-worker cache version includes drive-sync.js and removes older app-shell caches on activation.
+WHAT CHANGED IN V7.4
+- Checklist responses and text fields continue to save locally automatically while you work.
+- After a successful local save, the app waits 30 seconds after the latest edit, then starts Google Drive Sync automatically when online, signed in, and connected to V7_App_Data.
+- Repeated edits reset the 30-second timer, so the app uploads the latest saved state rather than creating a snapshot for every keystroke.
+- Evidence file uploads and completed camera/photo-document conversions also schedule automatic cloud sync after successful local storage.
+- On Google sign-in / Drive setup, the app checks the active audit against the cloud. If the local device has not changed since its shared baseline, a newer cloud copy can be restored automatically.
+- If both local and cloud copies changed since the shared baseline, V7.4 blocks the operation and reports CONFLICT. It does not upload or restore either side.
+- Offline changes remain saved locally; the app schedules a retry when connectivity returns and after a later successful save.
+- Save Now (optional), Sync Now, manual snapshot upload, cloud backup listing, restore, JSON export and the V7.3 conflict-protection logic remain available.
 
-IMPORTANT SAFETY STATUS
-This is a troubleshooting/rebuild package, not a certified production release. The JavaScript and package structure have been syntax/integrity checked, but real mobile Google OAuth, Drive access, backup/restore, and simultaneous-edit conflict protection must still be tested on your devices. Do not use this build for confidential/live factory audits until those tests pass. Keep using the SYNC TEST FACTORY demo audit.
+IMPORTANT FIRST-TIME SETUP
+1. Deploy the complete package to the existing V7 test repository root.
+2. Open the app on each device and sign in to Google.
+3. Select the existing Social_Audit_Sync_Data parent folder if prompted.
+4. Run Test create/read/delete once on each device to locate/create V7_App_Data.
+5. For an audit that has never been backed up to Drive, use Upload active audit + evidence once to establish its first cloud snapshot and shared baseline. This is a one-time initialization per audit/device as needed. Do not use Sync Now to initialize an audit with no baseline.
+6. After a baseline exists, successful local saves automatically schedule cloud sync after 30 seconds. You do not need to click Save Now or Sync Now for each edit.
 
-GITHUB DEPLOYMENT – NEW TEST REPOSITORY
-1. Download and extract this ZIP on your computer.
-2. Open your V7 test repository: https://github.com/nextgenexcellence/Social_Audit_Comprehensive_Checklist_V7_Test
-3. In the repository, replace the existing files with ALL files and folders from this ZIP. Upload to the repository root, not inside an extra enclosing folder.
-4. Confirm these files are at the root: index.html, drive-sync.js, sw.js, manifest.webmanifest, README-Install.txt, and the README notes. Confirm icons/icon-192.png and icons/icon-512.png are present.
-5. Commit the changes to the main branch.
-6. Open Settings → Pages and confirm Deploy from a branch, main, /(root).
-7. Wait for the Pages deployment to finish.
+HOW TO USE DURING AN AUDIT
+- Work normally. Checklist fields are saved locally automatically (the app writes form data synchronously to browser storage and commits the full audit/evidence to IndexedDB shortly afterwards).
+- When Google Drive is connected, the latest successfully saved changes are uploaded after 30 seconds of inactivity.
+- Wait for the cloud status message to report SYNCED TO CLOUD / SYNCED before switching devices if you need the other device to receive the latest work immediately.
+- On another device, sign in and establish its baseline first. The app checks cloud changes when Drive is connected; you can also press Sync Now to check immediately.
+- Do not edit the same audit on two devices at the same time. If both have changed, the app reports CONFLICT and stops. Export both copies and resolve deliberately.
+- If offline, continue working. Local saves continue; automatic cloud upload waits until internet is available and the app is active. Keep the page open until the local save status confirms the save.
 
-PUBLISHED TEST URL
-https://nextgenexcellence.github.io/Social_Audit_Comprehensive_Checklist_V7_Test/
+SAFETY NOTES
+- Automatic sync is not guaranteed while the browser/app is closed or suspended by the mobile operating system. Open the app and allow it to reconnect; the app retries when online or after a subsequent save.
+- The 30-second delay is a debounce window after the last saved edit, not a promise of continuous background sync.
+- Conflict protection is preserved from the tested V7.3 workflow, but V7.4 automatic scheduling is a new change and must be tested on SYNC TEST FACTORY on both devices before any live audit.
+- Keep independent JSON backups. Do not clear browser site data/storage. Do not delete cloud snapshots during testing.
+- GitHub Pages is public static hosting. Do not place confidential factory audit information in the app until your access/privacy controls are independently validated.
 
-MOBILE REFRESH AFTER DEPLOYMENT
-- Close the installed app/tab fully.
-- Reopen the test URL above in the browser.
-- If the old page remains, use the browser's site settings to clear only the cached website files for this test site, then reopen. Do NOT clear site data/storage: that can remove local audit data.
-- Confirm the heading says V7.3.0 – Isolated Drive Module.
-
-GOOGLE CLOUD SETTINGS
-Use the same existing OAuth Web Client ID, restricted API key, and numeric Project Number already configured for the GitHub Pages origin https://nextgenexcellence.github.io. Do not share credentials, access tokens, or secrets in chat.
-- OAuth authorized JavaScript origin: https://nextgenexcellence.github.io
-- API key website referrer must include: https://nextgenexcellence.github.io/*
-- Required APIs: Google Drive API and Google Picker API.
-- Scope used: https://www.googleapis.com/auth/drive.file
-
-TEST ORDER – DEMO AUDIT ONLY
-1. Open SYNC TEST FACTORY on laptop. Verify local checklist and evidence are present.
-2. Sign in, select the existing Social_Audit_Sync_Data parent folder if prompted, then run Test create/read/delete.
-3. Find cloud backups. It should immediately show a tap-received message, then list snapshots or a visible error.
-4. On the second device, open the same test URL, sign in, select the same parent Drive folder if prompted, and run the connection test.
-5. Confirm both devices can list the cloud snapshots. Do not assume a device has a sync baseline merely because it can list backups.
-6. Test one-way laptop edit → Sync Now → mobile Sync Now/restore; then test mobile edit → Sync Now → laptop Sync Now/restore. Confirm evidence is preserved.
-7. Test simultaneous edits to the same response on both devices without syncing either one first. Sync one device, then attempt Sync Now on the other. Expected: CONFLICT; no upload or restore; both local and cloud versions remain preserved.
-8. Repeat with roles reversed. Do not proceed to live audits unless both directions reliably block the conflict.
-
-CONFLICT SAFETY
-The Sync Now workflow compares the local version and cloud version with a per-device baseline and checks a conservative local-edit marker. If both sides appear changed, it must stop and report CONFLICT without uploading or restoring. This still requires real two-device validation. Do not manually restore or upload during the simultaneous-edit test.
-
-DATA PROTECTION
-- Do not delete Drive snapshots during testing.
-- Do not clear browser site data/storage; this may erase locally stored audits and evidence.
-- Keep a separate local JSON export of the demo audit before restore tests.
-- GitHub Pages is public static hosting. Anyone with the URL can load the app; do not store confidential audit information in the app until your access and privacy design is independently validated.
+GITHUB DEPLOYMENT
+Repository: https://github.com/nextgenexcellence/Social_Audit_Comprehensive_Checklist_V7_Test
+Published URL: https://nextgenexcellence.github.io/Social_Audit_Comprehensive_Checklist_V7_Test/
+1. Extract the ZIP.
+2. Replace all existing repository files with all files from this package, directly in the repository root.
+3. Preserve the icons folder.
+4. Commit to main and wait for GitHub Pages deployment.
+5. Close old app tabs; reopen the published URL. Do not clear site data/storage.
 
 PACKAGE CONTENTS
-- index.html – complete checklist application
-- drive-sync.js – isolated Google Drive module
-- sw.js – updated offline cache and activation logic
-- manifest.webmanifest – PWA metadata
-- icons/ – application icons
-- README-Install.txt – this guide
-- README-V7-Google-Drive-Test.txt and README-V7-Sync-Stage2.txt – retained historical notes
+- index.html – full checklist and local auto-save
+- drive-sync.js – isolated Google Drive module with 30-second auto-sync scheduler and guarded conflict checks
+- sw.js – updated service-worker cache version
+- manifest.webmanifest and icons/
+- README files

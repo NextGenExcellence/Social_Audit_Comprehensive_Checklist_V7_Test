@@ -1,1 +1,1 @@
-V7 Sync Stage 1 remains available in this build: manual audit/evidence upload, cloud backup listing and restore. Stage 2 adds controlled Sync Now comparison and conflict detection. See README-V7-Sync-Stage2.txt before testing.
+Historical V7 notes retained for reference. For current V7.4 deployment, setup and testing instructions, follow README-Install.txt and README-V7.4-Automatic-Save-Sync.txt.

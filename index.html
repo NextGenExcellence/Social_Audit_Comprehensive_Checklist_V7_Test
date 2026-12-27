@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 .cloud-panel{border:2px solid #0e7490;background:#f0fdfa}.cloud-panel h2{color:#0f3b52}.cloud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}.cloud-grid label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}.cloud-grid input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:7px}.cloud-status{padding:10px;background:#fff;border:1px solid #cbd5e1;border-radius:7px;white-space:pre-wrap;margin-top:10px;font-size:13px}.cloud-actions{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <section class="panel cloud-panel" id="cloudSetupPanel">
- <h2 style="margin-top:0">Google Drive Sync – V7.3.0 – Isolated Drive Module</h2>
+ <h2 style="margin-top:0">Google Drive Sync – V7.4 – Automatic Save & Sync</h2>
  <p class="stats">Controlled two-way sync for the active audit. Local IndexedDB remains the working copy. Sync compares both devices against a shared baseline; simultaneous changes are flagged as conflicts and are never silently overwritten.</p>
  <div class="cloud-grid">
   <div><label for="cloudClientId">OAuth Client ID</label><input id="cloudClientId" type="text" autocomplete="off" placeholder="Paste your Web application Client ID"></div>
@@ -153,8 +153,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 </section>
 <section class="panel">
  <div class="toolbar"><div><strong>Checklist progress</strong><div class="stats" id="stats">0 of 103 answered · Yes: 0 · No: 0 · N/A: 0</div><div class="progress"><span id="progressBar"></span></div></div>
- <div class="actions"><button class="secondary" id="managerBtn" type="button">Factory Audit Manager</button><button class="secondary" id="saveBtn" type="button">Save on this device</button><button class="secondary" id="galleryBtn" type="button">Evidence Gallery</button><button class="secondary" id="backupBtn" type="button">Export Complete Backup</button><button class="secondary" id="factoryBackupBtn" type="button">Export This Factory</button><button class="secondary" id="restoreBtn" type="button">Restore Backup</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="primary" id="pdfBtn" type="button">Download Complete PDF</button><button class="secondary" id="sectionPdfBtn" type="button">Section-wise PDF</button><button class="danger" id="clearBtn" type="button">Clear all entries</button></div></div>
- <p class="stats">Use Factory Audit Manager to create and switch between separate factory audits. Each audit and its evidence are saved independently. Your entries and uploaded evidence are automatically saved in this browser on this device. Use Export Complete Backup to download a portable copy of all entries and attachments. Use Restore Backup to import it later. Photos are embedded in the PDF; other attachments are listed by filename.</p><div class="save-status" id="saveStatus" aria-live="polite"></div>
+ <div class="actions"><button class="secondary" id="managerBtn" type="button">Factory Audit Manager</button><button class="secondary" id="saveBtn" type="button">Save Now (optional)</button><button class="secondary" id="galleryBtn" type="button">Evidence Gallery</button><button class="secondary" id="backupBtn" type="button">Export Complete Backup</button><button class="secondary" id="factoryBackupBtn" type="button">Export This Factory</button><button class="secondary" id="restoreBtn" type="button">Restore Backup</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="primary" id="pdfBtn" type="button">Download Complete PDF</button><button class="secondary" id="sectionPdfBtn" type="button">Section-wise PDF</button><button class="danger" id="clearBtn" type="button">Clear all entries</button></div></div>
+ <p class="stats">Use Factory Audit Manager to create and switch between separate factory audits. Each audit and its evidence are saved independently. Your entries and uploaded evidence are automatically saved in this browser on this device. When Google Drive is connected, saved changes are automatically synchronized after 30 seconds of inactivity. Use Save Now only when you want to force an immediate local save. Use Export Complete Backup to download a portable copy of all entries and attachments. Use Restore Backup to import it later. Photos are embedded in the PDF; other attachments are listed by filename.</p><div class="save-status" id="saveStatus" aria-live="polite"></div>
 </section>
 <div id="checklist"></div>
 <section id="responseSummary" class="section response-summary">
@@ -310,22 +310,26 @@ function queueSave(){
  // Save text synchronously on every edit; do not rely only on a delayed timer.
  saveText(false);
  clearTimeout(saveTimer);
- saveTimer=setTimeout(()=>{saveAll(true)},250);
+ saveTimer=setTimeout(async()=>{const saved=await saveAll(true);if(saved)window.dispatchEvent(new CustomEvent('audit:local-saved',{detail:{auditId:activeAuditId}}));},250);
 }
 async function saveAll(show=true){
  saveText(false);
  const form=collect();
+ let saveSucceeded=false;
  // Serialize IndexedDB writes so rapid edits/evidence changes cannot overtake one another.
  saveInProgress=saveInProgress.catch(()=>{}).then(async()=>{
   try{
    await dbPut({form,evidence:evidenceData});
+   saveSucceeded=true;
    updateAuditIndex(form);
    if(show)document.getElementById('saveStatus').textContent='Audit and evidence saved on this device.';
   }catch(e){
+   saveSucceeded=false;
    document.getElementById('saveStatus').textContent='Form details are saved, but evidence could not be saved. Keep a JSON backup and check browser storage permissions.';
   }
  });
- return saveInProgress;
+ await saveInProgress;
+ return saveSucceeded;
 }
 // Best-effort final save when the tab is hidden or closed. localStorage is synchronous;
 // IndexedDB is also started here, though browsers may suspend background work quickly.
@@ -441,7 +445,7 @@ document.getElementById('checklist').addEventListener('change',async e=>{
   if(!files.length)return;
   evidenceData[id]=evidenceData[id]||[];
   for(const file of files){evidenceData[id].push({name:file.name,type:file.type||'application/octet-stream',blob:file})}
-  e.target.value='';renderEvidence(id);await saveAll();
+  e.target.value='';renderEvidence(id);const saved=await saveAll();if(saved)window.dispatchEvent(new CustomEvent('audit:local-saved',{detail:{auditId:activeAuditId}}));
  }
  if(e.target.matches('input[data-capture-evidence]')){
   const id=e.target.closest('.item').dataset.index;const files=[...e.target.files];e.target.value='';
@@ -463,7 +467,7 @@ document.getElementById('checklist').addEventListener('click',async e=>{
   const pdf=await capturedPagesToPdf(pages);const existing=(evidenceData[id]||[]).filter(x=>/^Captured Document \d+\.pdf$/.test(x.name||'')).length;
   evidenceData[id]=evidenceData[id]||[];evidenceData[id].push({name:'Captured Document '+(existing+1)+'.pdf',type:'application/pdf',blob:pdf});
   delete captureDrafts[id];item.querySelector('[data-capture-preview]').replaceChildren();finish.style.display='none';item.querySelector('[data-capture-status]').textContent='Converted successfully. One PDF ('+pages.length+' page(s)) uploaded to this question.';
-  renderEvidence(id);await saveAll();
+  renderEvidence(id);const saved=await saveAll();if(saved)window.dispatchEvent(new CustomEvent('audit:local-saved',{detail:{auditId:activeAuditId}}));
  }catch(err){item.querySelector('[data-capture-status]').textContent='PDF conversion failed: '+err.message+' Please try again.'}
  finally{finish.disabled=false;finish.textContent='Convert to PDF & Upload'}
 });
@@ -475,7 +479,7 @@ document.querySelectorAll('[data-meta]').forEach(x=>{
  x.addEventListener('input',()=>queueSave());
  x.addEventListener('change',()=>queueSave());
 });
-document.getElementById('saveBtn').addEventListener('click',()=>{if(validateDates(true))saveAll(true)});
+document.getElementById('saveBtn').addEventListener('click',async()=>{if(validateDates(true)){const saved=await saveAll(true);if(saved)window.dispatchEvent(new CustomEvent('audit:local-saved',{detail:{auditId:activeAuditId}}));}});
 document.getElementById('pdfBtn').addEventListener('click',async()=>{
  if(!validateDates(true))return; await saveAll(false);
  // Wait briefly for image decoding so printed pages include uploaded photos.
@@ -917,7 +921,7 @@ restore();
 
 
 </script>
-<script src="./drive-sync.js?v=7.3.0" defer></script>
+<script src="./drive-sync.js?v=7.4.0" defer></script>
 <script>
 (function(){
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
