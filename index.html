@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Audit Comprehensive Checklist</title>
+<style>
+:root{--navy:#14263d;--blue:#1769aa;--cyan:#eaf4fb;--line:#d9e1e8;--muted:#64748b;--bg:#f3f6f9;--green:#16794b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1f2937;font:14px/1.5 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1100px)/2))}header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#d7e4f0}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #172b3d0a}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:700;margin-bottom:5px}.field input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:var(--blue);color:white}.secondary{background:#e8eef4;color:#24364b}.danger{background:#fff0ef;color:var(--red)}
+.stats{color:var(--muted);font-size:13px}.progress{height:8px;background:#e8edf2;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.section{background:white;border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}.section h2{font-size:17px;background:var(--cyan);color:var(--navy);padding:13px 16px;margin:0;border-bottom:1px solid var(--line)}
+.item{padding:15px 16px;border-bottom:1px solid #edf1f5}.item:last-child{border-bottom:0}.question{font-weight:600;margin-bottom:10px}.qnum{color:var(--blue);font-weight:700;margin-right:7px}.response{display:flex;gap:17px;flex-wrap:wrap;margin:0 0 10px}.response label{display:flex;align-items:center;gap:6px;cursor:pointer}.response input{accent-color:var(--blue);width:16px;height:16px}.remarks label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:4px}.remarks textarea{width:100%;min-height:58px;resize:vertical;border:1px solid #cbd5e1;border-radius:7px;padding:9px;font:inherit}.evidence{margin-top:12px;padding:11px;background:#f8fafc;border:1px dashed #b8c7d6;border-radius:8px}.evidence.is-hidden{display:none}.capture-row{margin-top:8px}.capture-button{display:inline-block;background:#e8eef4;color:#24364b;border-radius:7px;padding:8px 11px;font-weight:700;font-size:12px;cursor:pointer}.capture-button input{display:none}.evidence-head{font-weight:700;font-size:12px;color:#334155;margin-bottom:7px}.evidence input[type=file]{max-width:100%;font:inherit;font-size:12px}.evidence-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-top:10px}.evidence-file{background:white;border:1px solid var(--line);border-radius:7px;padding:7px;min-width:0;break-inside:avoid}.evidence-file img{display:block;max-width:100%;max-height:150px;object-fit:contain;margin:0 auto 6px}.evidence-name{font-size:11px;overflow-wrap:anywhere;color:#334155}.remove-file{background:#fff0ef;color:#b42318;padding:4px 7px;margin-top:5px;font-size:11px}.evidence-note{font-size:11px;color:var(--muted);margin-top:5px}.capture-status{font-size:11px;color:var(--green);font-weight:600}.photo-doc-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin:7px 0}.photo-doc-page img{max-height:125px}.photo-doc-page small{display:block;font-size:10px;color:var(--muted);text-align:center}.capture-preview-card{position:relative;border:1px solid #cbd5e1;border-radius:6px;padding:4px;background:#fff}.capture-preview-card img{width:100%;height:105px;object-fit:contain}.capture-preview-card button{width:100%;font-size:10px;padding:4px;margin-top:3px}.gallery-page-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px;margin:7px 0}.gallery-page-strip img{width:100%;height:100px;object-fit:contain;background:#f1f5f9;border-radius:5px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.gallery-modal{position:fixed;inset:0;background:#0f172acc;z-index:1000;padding:3vh 3vw;overflow:auto}
+.gallery-modal[hidden]{display:none}
+.gallery-dialog{max-width:1050px;margin:0 auto;background:#fff;border-radius:12px;min-height:50vh;padding:18px;box-shadow:0 15px 45px #0004}
+.gallery-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.gallery-top h2{margin:0 0 4px;color:var(--navy);font-size:20px}
+.gallery-content{padding-top:12px}
+.gallery-section{border:1px solid var(--line);border-radius:9px;margin:12px 0;overflow:hidden}
+.gallery-section h3{margin:0;padding:10px 12px;background:var(--cyan);font-size:14px;color:var(--navy)}
+.gallery-question{padding:12px;border-top:1px solid #edf1f5}
+.gallery-question-title{font-weight:700;margin-bottom:9px}
+.gallery-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.gallery-file{border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
+.gallery-file img{width:100%;height:135px;object-fit:contain;background:#f1f5f9;border-radius:5px;margin-bottom:7px}
+.gallery-file-name{font-size:12px;font-weight:700;overflow-wrap:anywhere;margin-bottom:4px}
+.gallery-file-meta{font-size:11px;color:var(--muted);margin-bottom:8px}
+.gallery-actions{display:flex;gap:6px;flex-wrap:wrap}
+.gallery-actions button{padding:7px 9px;font-size:11px}
+.gallery-empty{padding:35px 12px;text-align:center;color:var(--muted)}
+.response-summary{margin-top:22px}
+.summary-intro{padding:10px 14px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+.summary-group{padding:12px 16px;border-bottom:1px solid #edf1f5;break-inside:avoid}
+.summary-group:last-child{border-bottom:0}
+.summary-group h3{margin:0 0 8px;font-size:14px;color:var(--navy)}
+.summary-group ul{margin:0;padding-left:22px}
+.summary-group li{margin:4px 0;line-height:1.4}
+.summary-empty{color:var(--muted);font-style:italic}
+.summary-question-number{font-weight:700;color:var(--blue)}
+@media(max-width:600px){.gallery-modal{padding:0}.gallery-dialog{border-radius:0;min-height:100vh;padding:13px}.gallery-top{align-items:flex-start}.gallery-files{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+@media print{.gallery-modal{display:none!important}}.save-status{color:var(--green);font-weight:600}
+@media(max-width:600px){.meta{grid-template-columns:1fr}header h1{font-size:19px}.panel{padding:14px}.item{padding:13px}}
+@media print{.print-hide{display:none!important}body{background:white;font-size:11px}header{background:white!important;color:#111;padding:0 0 12px;border-bottom:2px solid #333}header p{color:#333}main{max-width:none;margin:0;padding:0}.panel{box-shadow:none;border:0;padding:10px 0;margin:0 0 10px}.toolbar .actions{display:none}.section{break-inside:auto;border:1px solid #aaa;margin:10px 0}.section h2{background:#eee!important;color:#111;print-color-adjust:exact;padding:8px}.item{break-inside:avoid;padding:9px 10px}.question{margin-bottom:5px}.response{margin-bottom:5px;gap:14px}.remarks textarea{min-height:34px;border:1px solid #aaa;padding:5px}.field input{border:0;border-bottom:1px solid #888;border-radius:0;padding:4px 0}.field textarea{border:0;border-bottom:1px solid #888;border-radius:0;padding:4px 0;min-height:28px}.stats,.progress,footer{display:none}.evidence{background:white;border:1px solid #aaa;padding:7px}.evidence input[type=file],.remove-file,.capture-button{display:none}.evidence-file{border:1px solid #bbb}.evidence-file img{max-height:190px}.photo-doc-pages{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-doc-page{break-inside:avoid}.photo-doc-page img{max-height:240px}.evidence-note{display:none}.meta{gap:8px}.field label{font-size:10px}.response-summary{break-before:page}.summary-group{padding:8px 10px}.summary-group li{margin:3px 0}button{display:none}}
+
+.detail-box{border:1px solid #d9e1e8;background:#fbfdff;border-radius:8px;padding:12px;margin:10px 0}.detail-rows{display:grid;gap:10px}.detail-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;align-items:end;padding:9px;border:1px solid #e3eaf0;border-radius:7px;background:white}.question-details .field input,.question-details .field select{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.question-details h4{margin:10px 0 5px;color:#14263d}.month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.month-row{padding:8px;border:1px solid #e3eaf0;border-radius:7px;background:white}.month-row strong{display:block;margin-bottom:5px}.workforce-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:7px;margin:6px 0}.workforce-row input{min-width:0;width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px}.workforce-head{font-size:12px;color:#334155}.workforce-total{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:7px;padding:8px;background:#eaf4fb;border-radius:6px}.question-details .field label{font-size:12px}.evidence-file textarea{width:100%;margin-top:5px;min-height:42px;border:1px solid #cbd5e1;border-radius:5px;padding:6px;font:inherit;font-size:11px}.is-hidden{display:none!important}
+.question-details,.remarks{display:none}
+.item.is-active .question-details{display:block}
+.item .remarks{display:block!important}
+.field input[type="text"]{white-space:normal}
+.field textarea{width:100%;min-height:42px;resize:vertical;overflow-wrap:anywhere;white-space:pre-wrap;border:1px solid #cbd5e1;border-radius:6px;padding:8px;font:inherit;line-height:1.4}
+.field input,.field textarea,.field select{max-width:100%;min-width:0}
+.detail-row,.month-row,.detail-box{min-width:0;overflow-wrap:anywhere}
+.equipment-extra{margin-top:10px}
+.equipment-extra .detail-row{grid-template-columns:2fr 1fr auto}
+@media(max-width:600px){.detail-row{grid-template-columns:1fr 1fr}.workforce-row{grid-template-columns:1.4fr 1fr 1fr 1fr;font-size:12px}.month-grid{grid-template-columns:1fr}}
+
+
+
+.row-serial{grid-column:1/-1;font-weight:700;color:#1e3a5f;font-size:13px;padding-bottom:2px;border-bottom:1px solid #e7edf3}.equipment-list-row{padding:8px 0;border-bottom:1px solid #e5ebf1}.equipment-list-row .field{max-width:100%}
+.certification-row{margin:8px 0;padding:10px;border:1px solid #e3eaf0;border-radius:7px;background:#fff}
+.certification-row .row-serial{margin-bottom:8px}
+
+/* Revised usability: persistent required remarks, true auto-growing textareas and consistent field alignment */
+.item .remarks,.final-remarks-item .remarks{display:block!important;margin:12px 0 2px}
+.item .remarks textarea,.final-remarks-item textarea{display:block;width:100%;min-height:76px;height:auto;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box}
+.field{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.field textarea{height:auto;min-height:44px;resize:none;overflow:hidden;box-sizing:border-box}
+.detail-row{align-items:stretch;grid-auto-rows:1fr}
+.detail-row>.field{height:100%}
+.sample-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;border:1px solid #e3eaf0;background:#fff;border-radius:8px;padding:10px}
+.sample-pair .field{min-width:0}
+.summary-yes h3,.summary-yes li,.summary-yes .summary-question-number{color:#14532d}
+.summary-partial-yes h3,.summary-partial-yes li,.summary-partial-yes .summary-question-number{color:#c56a00}
+.summary-no h3,.summary-no li,.summary-no .summary-question-number{color:#b91c1c}
+.summary-na h3,.summary-na li,.summary-na .summary-question-number{color:#123b7a}
+@media(max-width:600px){.sample-pair{grid-template-columns:1fr 1fr;gap:7px}.sample-pair .field label{font-size:11px}}
+/* Consistent audit field alignment: fixed three-column rows, equal label/control rhythm */
+.detail-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;grid-auto-rows:auto}
+.detail-row>.field{min-width:0;display:flex;flex-direction:column;align-self:stretch}
+.detail-row>.field>label{display:flex;align-items:flex-end;min-height:38px;line-height:1.3;margin:0 0 6px;overflow-wrap:anywhere}
+.detail-row>.field>input,.detail-row>.field>textarea,.detail-row>.field>select{width:100%;min-width:0;min-height:46px;height:auto;box-sizing:border-box;margin:0}
+.detail-row>.field>textarea{min-height:46px;resize:none;overflow:hidden}
+.detail-row>button{grid-column:1/-1;justify-self:start;align-self:start}
+.detail-rows{min-width:0}
+@media(max-width:760px){.detail-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.detail-row{grid-template-columns:minmax(0,1fr)}.detail-row>.field>label{min-height:0}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#10243a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
+<body>
+<header><h1>SOCIAL AUDIT COMPREHENSIVE CHECKLIST</h1><p>Offline factory audit management · Complete each response and record supporting evidence</p></header>
+<main>
+
+<style>
+.cloud-panel{border:2px solid #0e7490;background:#f0fdfa}.cloud-panel h2{color:#0f3b52}.cloud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}.cloud-grid label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}.cloud-grid input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:7px}.cloud-status{padding:10px;background:#fff;border:1px solid #cbd5e1;border-radius:7px;white-space:pre-wrap;margin-top:10px;font-size:13px}.cloud-actions{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="panel cloud-panel" id="cloudSetupPanel">
+ <h2 style="margin-top:0">Google Drive Connection – V7 Setup Test</h2>
+ <p class="stats">This is a connection test only. Your V6 local checklist, audits and evidence remain stored on this device. No audit data will be uploaded during this test.</p>
+ <div class="cloud-grid">
+  <div><label for="cloudClientId">OAuth Client ID</label><input id="cloudClientId" type="text" autocomplete="off" placeholder="Paste your Web application Client ID"></div>
+  <div><label for="cloudApiKey">Google API Key</label><input id="cloudApiKey" type="password" autocomplete="off" placeholder="Paste your restricted API key"></div>
+  <div><label for="cloudProjectNumber">Google Cloud Project Number</label><input id="cloudProjectNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter project number"></div>
+ </div>
+ <div class="cloud-actions">
+  <button class="secondary" id="cloudSaveConfig" type="button">Save connection settings on this device</button>
+  <button class="primary" id="cloudConnectBtn" type="button">1. Sign in with Google</button>
+  <button class="secondary" id="cloudPickFolderBtn" type="button" disabled>2. Select Drive folder</button>
+  <button class="secondary" id="cloudTestBtn" type="button" disabled>3. Test create / read / delete</button>
+  <button class="secondary" id="cloudDisconnectBtn" type="button">Disconnect</button>
+ </div>
+ <div class="cloud-status" id="cloudStatus" role="status" aria-live="polite">Not connected. Enter your three Google Cloud values to begin.</div>
+</section>
+
+<section class="panel"><h2 style="margin-top:0;color:var(--navy)">Audit Information</h2>
+ <div class="meta">
+  <div class="field"><label for="factory">Facility Name / Company Name *</label><input id="factory" data-meta placeholder="Enter facility / company name"></div>
+  <div class="field"><label for="auditStart">Audit Start Date *</label><input id="auditStart" data-meta type="date" required></div>
+  <div class="field"><label for="auditEnd">Audit End Date *</label><input id="auditEnd" data-meta type="date" required></div>
+  <div class="field"><label for="leadAuditor">Lead Auditor Name *</label><input id="leadAuditor" data-meta required></div>
+  <div class="field"><label for="teamAuditor">Team Auditor Name</label><input id="teamAuditor" data-meta></div>
+  <div class="field"><label for="auditNotification">Audit Notification</label><select id="auditNotification" data-meta><option value="">Select audit notification</option><option>Unannounced</option><option>Semi-announced</option><option>Announced</option><option>Shadow Audit</option></select></div>
+  <div class="field"><label for="windowStart">Audit Window Starts From *</label><input id="windowStart" data-meta type="date" required></div>
+  <div class="field"><label for="windowEnd">Audit Window Ends On *</label><input id="windowEnd" data-meta type="date" required></div>
+  <div class="field"><label for="scopeFrom">Audit Scope From Date *</label><input id="scopeFrom" data-meta type="date" required></div>
+  <div class="field"><label for="scopeTo">Audit Scope To Date *</label><input id="scopeTo" data-meta type="date" required></div>
+  <div class="field"><label for="auditStandard">Audit Standard (Free Text)</label><input id="auditStandard" data-meta></div>
+  <div class="field"><label for="auditType">Audit Type (Free Text)</label><input id="auditType" data-meta></div>
+  <div class="field"><label for="manDays">No. of Man Days</label><input id="manDays" data-meta type="number" min="0" step="0.5"></div>
+  <div class="field"><label for="sampleSize">Total Sample Size</label><input id="sampleSize" data-meta type="number" min="0"></div>
+  <div class="field"><label for="auditStatus">Audit Status</label><select id="auditStatus" data-meta><option>Draft</option><option>In Progress</option><option>Completed</option></select></div>
+ </div>
+ <div class="panel" style="margin:14px 0 0;padding:12px;background:#f8fafc"><strong>Sampled Months</strong><div class="stats">Select three different months from the 12-month audit scope. Monthly records in ESI, EPF and Electricity sections always show all 12 months.</div><div class="meta" style="margin-top:10px">
+ <div class="sample-pair"><div class="field"><label for="sampleMonth1">Sampled Month 1</label><select id="sampleMonth1" data-meta><option value="">Select month</option></select></div><div class="field"><label for="sampleType1">Month Classification</label><select id="sampleType1" data-meta><option value="">Select classification</option><option>Recent Month</option><option>Peak Month</option><option>Non-Peak Month</option><option>Random Month</option></select></div></div>
+ <div class="sample-pair"><div class="field"><label for="sampleMonth2">Sampled Month 2</label><select id="sampleMonth2" data-meta><option value="">Select month</option></select></div><div class="field"><label for="sampleType2">Month Classification</label><select id="sampleType2" data-meta><option value="">Select classification</option><option>Recent Month</option><option>Peak Month</option><option>Non-Peak Month</option><option>Random Month</option></select></div></div>
+ <div class="sample-pair"><div class="field"><label for="sampleMonth3">Sampled Month 3</label><select id="sampleMonth3" data-meta><option value="">Select month</option></select></div><div class="field"><label for="sampleType3">Month Classification</label><select id="sampleType3" data-meta><option value="">Select classification</option><option>Recent Month</option><option>Peak Month</option><option>Non-Peak Month</option><option>Random Month</option></select></div></div>
+ </div></div>
+</section>
+<section class="panel">
+ <div class="toolbar"><div><strong>Checklist progress</strong><div class="stats" id="stats">0 of 103 answered · Yes: 0 · No: 0 · N/A: 0</div><div class="progress"><span id="progressBar"></span></div></div>
+ <div class="actions"><button class="secondary" id="managerBtn" type="button">Factory Audit Manager</button><button class="secondary" id="saveBtn" type="button">Save on this device</button><button class="secondary" id="galleryBtn" type="button">Evidence Gallery</button><button class="secondary" id="backupBtn" type="button">Export Complete Backup</button><button class="secondary" id="factoryBackupBtn" type="button">Export This Factory</button><button class="secondary" id="restoreBtn" type="button">Restore Backup</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><button class="primary" id="pdfBtn" type="button">Download Complete PDF</button><button class="secondary" id="sectionPdfBtn" type="button">Section-wise PDF</button><button class="danger" id="clearBtn" type="button">Clear all entries</button></div></div>
+ <p class="stats">Use Factory Audit Manager to create and switch between separate factory audits. Each audit and its evidence are saved independently. Your entries and uploaded evidence are automatically saved in this browser on this device. Use Export Complete Backup to download a portable copy of all entries and attachments. Use Restore Backup to import it later. Photos are embedded in the PDF; other attachments are listed by filename.</p><div class="save-status" id="saveStatus" aria-live="polite"></div>
+</section>
+<div id="checklist"></div>
+<section id="responseSummary" class="section response-summary">
+ <h2>Audit Response Summary</h2>
+ <div class="summary-intro" id="summaryCounts" aria-live="polite">Yes: 0 · No: 0 · NA: 0 · Unanswered: 103</div>
+ <div id="summaryLists" aria-live="polite"></div>
+</section>
+<section id="managerModal" class="gallery-modal" hidden aria-modal="true" role="dialog" aria-labelledby="managerTitle">
+ <div class="gallery-dialog">
+  <div class="gallery-top"><div><h2 id="managerTitle">Factory Audit Manager</h2><div class="stats">Create, open, continue or delete individual factory audits stored on this device.</div></div><button type="button" class="secondary" id="closeManagerBtn">Close</button></div>
+  <div class="gallery-content">
+   <div class="actions" style="margin-bottom:12px"><button type="button" class="primary" id="newAuditBtn">＋ New Factory Audit</button></div>
+   <div id="auditList"></div>
+   <p class="evidence-note">Audits are stored in this browser profile on this device. Use Export Complete Backup for a portable copy or to protect against browser data loss.</p>
+  </div>
+ </div>
+</section>
+<section id="galleryModal" class="gallery-modal" hidden aria-modal="true" role="dialog" aria-labelledby="galleryTitle">
+ <div class="gallery-dialog">
+  <div class="gallery-top"><div><h2 id="galleryTitle">Evidence Gallery</h2><div id="gallerySummary" class="stats">All uploaded evidence grouped by checklist question</div></div><div class="gallery-actions"><button type="button" class="primary" id="downloadAllEvidenceBtn">Download All Evidence (ZIP)</button><button type="button" class="secondary" id="closeGalleryBtn">Close</button></div></div>
+  <div id="galleryContent" class="gallery-content"></div>
+ </div>
+</section>
+<footer>Social Audit Comprehensive Checklist · Audit data and evidence are stored locally in this browser and device only. Export backups regularly.</footer>
+</main>
+<script>
+const APP_DATA = {"sections": [{"title": "Legal Documents", "items": [{"section": "LEGAL DOCUMENTS", "title": "Factory License / Business License / Establishment document / Company registration document", "fields": ["Name as per License", "License/Registration No", "Approved for No. of Employees", "Approved for HP/KW", "Issued on", "Valid till"], "number": 1, "globalNumber": 1}, {"section": "LEGAL DOCUMENTS", "title": "Tax Registration – GST copy / Export & Import License / PAN details", "fields": ["GST No", "Issued Date"], "number": 2, "globalNumber": 2}, {"section": "LEGAL DOCUMENTS", "title": "Approved Building Layout Plan from Labour Department", "fields": ["Approval No", "Approved Date"], "number": 3, "globalNumber": 3}, {"section": "LEGAL DOCUMENTS", "title": "Building Stability Certificate from competent authority", "fields": ["Document No", "Issued on", "Obtained from", "Competent Person Regd No"], "number": 4, "globalNumber": 4}, {"section": "LEGAL DOCUMENTS", "title": "Sanitary Certificate from public health department / Municipality", "fields": ["Certificate No", "Issued on", "Valid till"], "number": 5, "globalNumber": 5}, {"section": "LEGAL DOCUMENTS", "title": "Fire License / Fire NOC / Fire Certificate / Fire Department Inspection", "fields": ["License/NOC No", "Issued on", "Valid till"], "number": 6, "globalNumber": 6}, {"section": "LEGAL DOCUMENTS", "title": "Pollution Control Board permit for Water & Air from concerned authority", "fields": ["Consent No", "Issued on", "Valid till", "Category"], "number": 7, "globalNumber": 7}, {"section": "LEGAL DOCUMENTS", "title": "Pollution Control Board permit for Hazardous Waste Handling / Storage / Disposal", "fields": ["Authorization No", "Issued on", "Valid till"], "number": 8, "globalNumber": 8}, {"section": "LEGAL DOCUMENTS", "title": "Ground Water Extraction Permit from concerned authority", "fields": ["Permit No", "Issued on", "Valid till", "For No. of Bore Well"], "number": 9, "globalNumber": 9}, {"section": "LEGAL DOCUMENTS", "title": "Diesel Generator / Transformer Installation Approval from Electrical Inspectorate", "fields": ["Document No", "For DG/Transformer(KVA)", "Issued on", "Valid till"], "number": 10, "globalNumber": 10}, {"section": "LEGAL DOCUMENTS", "title": "Diesel Generator / Transformer Inspection Certificate", "fields": ["Inspection No", "Inspected on", "Valid Till", "For DG/Transformer (KVA)"], "number": 11, "globalNumber": 11}, {"section": "LEGAL DOCUMENTS", "title": "IBR – Boiler License from Boiler Inspector", "fields": ["Inspection No", "Inspected on", "For Boiler capacity"], "number": 12, "globalNumber": 12}, {"section": "LEGAL DOCUMENTS", "title": "Public Liability Insurance / Building Insurance / Fire Insurance Copy", "fields": ["Insurance No", "Issued on", "Valid till"], "number": 13, "globalNumber": 13}, {"section": "LEGAL DOCUMENTS", "title": "Certified Standing Order from Labour Commissioner – English & Local Language", "fields": ["Standing Order No", "Issues On", "Latest Amendment on"], "number": 14, "globalNumber": 14}, {"section": "LEGAL DOCUMENTS", "title": "Contractor Registration Certificate from Labour Department – Principal Registration", "fields": ["Registration Certificate No", "For No. of Contractors", "Issued on", "Valid Till"], "number": 15, "globalNumber": 15}, {"section": "LEGAL DOCUMENTS", "title": "Contractor License from Labour Department", "fields": ["Contractor Name", "Type of Work", "Contractor License No", "License issue date", "License valid till"], "number": 16, "globalNumber": 16}, {"section": "LEGAL DOCUMENTS", "title": "Contractor Agreement with Contractors", "fields": ["Contractor Name", "Agreement starts date", "Agreement valid till"], "number": 17, "globalNumber": 17}, {"section": "LEGAL DOCUMENTS", "title": "Canteen License from FSSAI Department", "fields": ["Canteen Name", "License No", "Issued on", "Valid till"], "number": 18, "globalNumber": 18}, {"section": "LEGAL DOCUMENTS", "title": "Permission for running more than One Shift (Shift Approval)", "fields": ["Approved on", "For No. of Shifts: (Based on this number I need rows to enter below details for each shift in the horizontal,", "Shifty Name:, Shift start time, Shifty end time, Lunch Break,Tea breaks and Weekly off."], "number": 19, "globalNumber": 19}, {"section": "LEGAL DOCUMENTS", "title": "Legal Exemption / Waiver obtained from concerned authority (Other than Overtime)", "fields": ["Exemption Name", "Issued Date"], "number": 20, "globalNumber": 20}, {"section": "LEGAL DOCUMENTS", "title": "Migrant Worker Registration from concerned authority", "fields": ["Registration No", "Issued on", "Valid till", "For No. of Workers"], "number": 21, "globalNumber": 21}, {"section": "LEGAL DOCUMENTS", "title": "List of Holidays (National and Festival Holidays).", "fields": ["Total No. of Holidays", "Submitted to Authority on", "Holidays Dates"], "number": 22, "globalNumber": 22}, {"section": "LEGAL DOCUMENTS", "title": "Passenger Lift License or Installation Certificate", "fields": ["Certificate No", "For Lift capacity", "Issued on", "Issued By"], "number": 23, "globalNumber": 23}, {"section": "LEGAL DOCUMENTS", "title": "Pressure Vessel Inspection Certificate with Competence Certificate of Competent Person", "fields": ["Certificate No", "For Pressure vessel name", "Issued on", "Issued By"], "number": 24, "globalNumber": 24}]}, {"title": "Management System Documents", "items": [{"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Annual Return and Half-Yearly Return", "fields": ["Return Type", "Submitted on"], "number": 1, "globalNumber": 25}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Documented Social Policies & Procedures", "fields": ["Policy Name", "Created on", "Approved by", "Last Reviewed on", "Next Review on"], "number": 2, "globalNumber": 26}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Company Profile", "fields": ["Created on", "Last updated on"], "number": 3, "globalNumber": 27}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Company Organization Chart", "fields": ["Created on", "Last updated on"], "number": 4, "globalNumber": 28}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "List of Machineries", "fields": ["Total No. of Machines", "Last updated on"], "number": 5, "globalNumber": 29}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Appointment Proof for Responsible Person for Management Responsibility / Human Resource / Human Rights / Health & Safety / Grievance Handling / Environmental", "fields": ["Name", "Designation", "Responsible for", "Appointed on"], "number": 6, "globalNumber": 30}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Monthly Review Meetings and Internal Audits", "fields": ["Review Name", "Audited/Reviewed on"], "number": 7, "globalNumber": 31}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "List of Supplier / Subcontractor / Home Worker / Recruitment Agency / Service Provider", "fields": ["Total No. of Suppliers/Subcontractors", "Updated on"], "number": 8, "globalNumber": 32}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Supplier / Subcontractor Commitment / Monitoring Report / Client Approval for Use of Subcontracting Site", "fields": ["Supplier/Subcontractor Name", "Audited/Reviewed on"], "number": 9, "globalNumber": 33}, {"section": "MANAGEMENT SYSTEM DOCUMENTS", "title": "Factory Land Owner Document / Rental Deed Agreement Copy if Factory Building is Rental.", "fields": ["Document Name", "Start date", "Valid till"], "number": 10, "globalNumber": 34}]}, {"title": "Regular Employment", "items": [{"section": "REGULAR EMPLOYMENT", "title": "List of On-roll Workforce / Present Workforce Details including all shifts, contract employees, migrant workers, security & housekeeping agency, staff category, trainees, apprentices, permanent and temporary", "fields": [], "number": 1, "globalNumber": 35}, {"section": "REGULAR EMPLOYMENT", "title": "Personal File – Full Set of Non-filled Documents, including Appointment Letter with Legal Forms", "fields": ["Verified for No. of Employees"], "number": 2, "globalNumber": 36}, {"section": "REGULAR EMPLOYMENT", "title": "Apprentice Registration Certificate.", "fields": ["Certificate No", "Issued on", "Valid till", "For No. of Apprentices", "Approval for Works"], "number": 3, "globalNumber": 37}, {"section": "REGULAR EMPLOYMENT", "title": "Young Worker Registration Certificate with Medical Examination Reports.", "fields": ["Certificate No", "Issued on", "Valid till", "For No. of workers"], "number": 4, "globalNumber": 38}, {"section": "REGULAR EMPLOYMENT", "title": "Security Agency Legal Contract Agreement", "fields": ["Agency Name", "Agency License No", "License issued on", "License valid till", "Agreement on", "Agreement valid till"], "number": 5, "globalNumber": 39}]}, {"title": "Working Hours, Wages and Benefits", "items": [{"section": "WORKING HOURS, WAGES AND BENEFITS", "title": "Overtime Exemption Certificate", "fields": ["Exemption Name", "Issued Date"], "number": 1, "globalNumber": 40}, {"section": "WORKING HOURS, WAGES AND BENEFITS", "title": "Recent Minimum Wages Notification", "fields": ["Notification No", "Issued No", "Effective From", "Effective till", "For Industry"], "number": 2, "globalNumber": 41}, {"section": "WORKING HOURS, WAGES AND BENEFITS", "title": "Last 12 Months ESI and EPF Contribution Remitted Challans – including Contractor and Agency Workers.", "fields": ["No. of columns to be open based on the Audit Scope Months selected in the starting of the checklist, then the following fields to be created for all the scope months. In this the month name to be auto filled based on the scope selected.", "Month name with year", "Remitted on", "Remitted Amount", "Receipt No"], "number": 3, "globalNumber": 42}, {"section": "WORKING HOURS, WAGES AND BENEFITS", "title": "Annual Leave with Wages Registers and Paid Details.", "fields": ["Verified for No. of Employees"], "number": 4, "globalNumber": 43}, {"section": "WORKING HOURS, WAGES AND BENEFITS", "title": "Bonus Register and Paid Details", "fields": ["Bonus Paid on", "Paid for No. of Employees", "Paid at a rate of"], "number": 5, "globalNumber": 44}, {"section": "WORKING HOURS, WAGES AND BENEFITS", "title": "Full and Final Settlement Records – 2 Employees", "fields": ["Employees Name", "Date of Joining", "Date of Leaving", "Wages Paid", "Leave with wages paid", "Gratuity Paid", "Total amount Paid"], "number": 6, "globalNumber": 45}, {"section": "WORKING HOURS, WAGES AND BENEFITS", "title": "Labour Welfare Fund Payment Receipt – Latest Paid Challan", "fields": ["Paid on", "Receipt No", "Paid for No. of Employees", "Paid Amount"], "number": 7, "globalNumber": 46}]}, {"title": "Freedom Of Association and Collective Bargaining Agreement", "items": [{"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "Election Records for Trade Union / Works Committee.", "fields": ["Election for", "Election Date", "Total No. of Members Selected."], "number": 1, "globalNumber": 47}, {"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "Trade Union / Works Committee Meeting Minutes – Last 3 Meetings", "fields": ["Meeting Date", "No. of Management Management", "No of Workers Representatives", "Union Bame", "Registration No", "Registration Date", "No. of members in the Union", "Agreement Date", "Valid till"], "number": 2, "globalNumber": 48}, {"number": 3, "title": "Registration of Trade Union", "fields": ["Union Name", "Registration No", "Registration Date", "No. of members in the Union"], "globalNumber": 49}, {"number": 4, "title": "Collective Bargaining Agreement / Tripartite Agreement, if any", "fields": ["Agreement Date", "Valid till"], "globalNumber": 50}, {"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "Grievance Committee Meeting Minutes – Last 3 Meetings", "fields": ["Meeting Date", "No. of Management Management", "No of Workers Representatives"], "number": 5, "globalNumber": 51}, {"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "Health and Safety Committee Meeting Minutes – Last 3 Meetings", "fields": ["Meeting Date", "No. of Management Management", "No of Workers Representatives"], "number": 6, "globalNumber": 52}, {"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "Canteen Committee Meeting Minutes – Last 3 Meetings", "fields": ["Meeting Date", "No. of Management Management", "No of Workers Representatives"], "number": 7, "globalNumber": 53}, {"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "Internal Complaints Committee Meeting Minutes with External Member Participation – Last 3 Meetings", "fields": ["Meeting Date", "No. of Preceding Officer", "Name of the External Member", "External Member Organization Name", "No of Workers Representatives"], "number": 8, "globalNumber": 54}, {"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "External Member (NGO) Participation Agreement", "fields": ["External Member Name", "External Member Designation", "Organization Name", "Agreement Date", "Valid till"], "number": 9, "globalNumber": 55}, {"section": "FREEDOM OF ASSOCIATION AND COLLECTIVE BARGAINING AGREEMENT", "title": "Number of Suggestion Boxes with Logbook", "fields": ["No. of Suggestion Boxes", "Last opened On", "Recent Suggestion received for"], "number": 10, "globalNumber": 56}]}, {"title": "Working Environment, Health and Safety", "items": [{"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Copy of Boiler Operator Certificate – If Applicable", "fields": ["Operator Name", "Certificate No", "Issued On", "Valid till"], "number": 1, "globalNumber": 57}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Copy of Electrician Certificate", "fields": ["Electrician Name", "Certificate No", "Issued On", "Valid till"], "number": 2, "globalNumber": 58}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Welfare Officer Appointment Letter and Copy of Qualification Certificate – If Applicable", "fields": ["Name", "Qualification", "Date of Joining"], "number": 3, "globalNumber": 59}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Safety Officer Appointment Letter and Copy of Qualification Certificate – If Applicable", "fields": ["Name", "Qualification", "Date of Joining"], "number": 4, "globalNumber": 60}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Nurse Appointment Letter and Copy of Qualification Certificate – If Applicable", "fields": ["Name", "Qualification", "Date of Joining"], "number": 5, "globalNumber": 61}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Doctor Appointment Letter and Copy of Qualification Certificate – If Applicable", "fields": ["Name", "Qualification", "Date of Joining"], "number": 6, "globalNumber": 62}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Copy of Hospital Tie-up Letter – If Applicable", "fields": ["Name of the Hospital", "Agreement on", "Valid till"], "number": 7, "globalNumber": 63}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Canteen Employee Health Examination Report – If Applicable", "fields": ["For No. of Employees", "Examination on", "Through"], "number": 8, "globalNumber": 64}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Chemical Handling Employee Fitness Certificate – If Applicable", "fields": ["For No. of Employees", "Examination on", "Through"], "number": 9, "globalNumber": 65}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "General Health and Safety Training Records", "fields": ["Training Name", "Training Date", "For No. of Employees"], "number": 10, "globalNumber": 66}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Chemical Handling Training Records – If Applicable", "fields": ["Training Date", "For No. of Employees"], "number": 11, "globalNumber": 67}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "PPE Usage Awareness Training Records", "fields": ["Training Date", "For No. of Employees"], "number": 12, "globalNumber": 68}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Fire-Fighting Training Records", "fields": ["Training Date", "For No. of Employees", "Training Provided by"], "number": 13, "globalNumber": 69}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "First Aid Training Records", "fields": ["Training Date", "For No. of Employees", "Training Provided by"], "number": 14, "globalNumber": 70}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Fire Evacuation Drill Records for Factory", "fields": ["Drill Date", "No. of persons participated", "Total Time taken for Drill", "Conducted in Shift"], "number": 15, "globalNumber": 71}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Fire Safety Equipment List – Fire Extinguisher, Fire Hydrant, Fire Hose Reel, Fire Buckets, Fire Alarm Call Point, Smoke Detector, Fire Alarm Control Panel, Evacuation Plan and Fire Sprinkler", "fields": ["Fire Extinguisher", "Fire Hydrant", "Fire Hose Reel", "Fire Sprinklers", "Fire Alarm", "Fire Alarm Manual call point", "Fire Alarm centralized indication panel", "Visual fire alarm", "Smoke Detectors", "Portable Sprinklers (Modulars)", "Fire Extinguisher Balls", "Fire Buckets", "Emergency Lights", "Evacuation Plans", "Exits", "Emergency Exits"], "number": 16, "globalNumber": 72}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Emergency Response Policy and Procedures.", "fields": ["Policy created on", "Approved By", "Last Reviewed On", "Next Review Date"], "number": 17, "globalNumber": 73}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Number of First Aid Boxes", "fields": ["No. of First Aid Boxes"], "number": 18, "globalNumber": 74}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Number of Toilets – Male and Female", "fields": ["No. of Male Toilets:’", "No. of Urinals", "No. of Female Toilets", "No. of Hand Wash Basins"], "number": 19, "globalNumber": 75}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Recent Drinking Water Test Reports", "fields": ["Monitoring Date", "Report No", "Test done through"], "number": 20, "globalNumber": 76}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "External Laboratory – Ambient Air Monitoring, Noise Monitoring, Indoor Air Quality, Illumination and Stack Monitoring Test Reports,", "fields": ["Monitoring Date", "Report No", "Test done through"], "number": 21, "globalNumber": 77}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Copy of Wastewater Test Reports (If ETP Installed)", "fields": ["Monitoring Date", "Report No", "Test done through"], "number": 22, "globalNumber": 78}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Goods Lift Inspection Records", "fields": ["Inspection Date", "Report No", "Test done through: Lift capacity"], "number": 23, "globalNumber": 79}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Fork Lift or Stacker Inspection Records", "fields": ["Inspection Date", "Report No", "Test done through", "Lift capacity"], "number": 24, "globalNumber": 80}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "List of Chemicals and MSDS Sheet,", "fields": ["Total No. of Chemicals", "MSDS available for No. of Chemicals"], "number": 25, "globalNumber": 81}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Copy of Industrial Accident Record", "fields": ["Verified from", "Verified till", "Accident Summary"], "number": 26, "globalNumber": 82}, {"section": "WORKING ENVIRONMENT, HEALTH AND SAFETY", "title": "Health and Safety Risk Assessment including All Operation Processes", "fields": ["Risk Assessment Date"], "number": 27, "globalNumber": 83}]}, {"title": "Environment-Related Documents", "items": [{"section": "ENVIRONMENT-RELATED DOCUMENTS", "title": "Environmental Policy", "fields": ["Policy Name", "Created on", "Approved by", "Last Reviewed on", "Next Review on", "Analysis done on"], "number": 1, "globalNumber": 84}, {"number": 2, "title": "Environmental Aspect and Impact Analysis", "fields": ["Analysis done on"], "globalNumber": 85}, {"section": "ENVIRONMENT-RELATED DOCUMENTS", "title": "Copy of Waste Disposal / Bio-Medical Waste / Hazardous Waste Disposal – Pollution Control Board Approved Vendor Agreement", "fields": ["Waste Type", "Agreement With", "Agreement On", "Agreement valid till", "Waste last disposed on"], "number": 3, "globalNumber": 86}, {"section": "ENVIRONMENT-RELATED DOCUMENTS", "title": "Copy of Waste Disposal / Bio-Medical Waste / Hazardous Waste Disposal Forms", "fields": ["Waste Type", "Waste last disposed on"], "number": 4, "globalNumber": 87}, {"section": "ENVIRONMENT-RELATED DOCUMENTS", "title": "Electricity Bills for Last 12 Months,", "fields": ["No. of columns to be open based on the Audit Scope Months selected in the starting of the checklist, then the following fields to be created for all the scope months. In this the month name to be auto filled based on the scope selected.", "Month Name", "Total Units consumed"], "number": 5, "globalNumber": 88}, {"section": "ENVIRONMENT-RELATED DOCUMENTS", "title": "If Municipal Water / Tanker Water – Water Purchase Records", "fields": ["Date of Purchase", "Quantity in Liters"], "number": 6, "globalNumber": 89}]}, {"title": "Dormitory-Related Documents – If Provided", "items": [{"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Dormitory license from concerned authority", "fields": ["Name as per License", "License/Registration No", "Approved for No. of Employees", "Approved for HP/KW", "Issued on", "Valid till"], "number": 1, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Building plan for dormitory", "fields": ["Approval No", "Approved Date"], "number": 2, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Building stability certificate for dormitory", "fields": ["Document No", "Issued on", "Obtained from", "Competent Person Regd No"], "number": 3, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Fire NOC for dormitory", "fields": ["License/NOC No", "Issued on", "Valid till"], "number": 4, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Fire-fighting training records", "fields": ["Training Date", "For No. of Employees", "Training Provided by"], "number": 5, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "First aid training records", "fields": ["Training Date", "For No. of Employees", "Training Provided by"], "number": 6, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Fire evacuation drill records for factory", "fields": ["Drill Date", "No. of persons participated", "Total Time taken for Drill", "Conducted in Shift"], "number": 7, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Fire safety equipment: fire extinguisher, fire hydrant, fire hose reel, fire buckets, fire alarm call point, smoke detector, fire alarm control panel, evacuation plan and fire sprinkler", "fields": ["Fire Extinguisher", "Fire Hydrant", "Fire Hose Reel", "Fire Sprinklers", "Fire Alarm", "Fire Alarm Manual call point", "Fire Alarm centralized indication panel", "Visual fire alarm", "Smoke Detectors", "Portable Sprinklers (Modulars)", "Fire Extinguisher Balls", "Fire Buckets", "Emergency Lights", "Evacuation Plans", "Exits", "Emergency Exits"], "number": 8, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Number of first aid boxes", "fields": ["No. of First Aid Boxes"], "number": 9, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Number of male and female toilets", "fields": ["No. of Male Toilets:’", "No. of Urinals", "No. of Female Toilets", "No. of Hand Wash Basins"], "number": 10, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Recent drinking water test reports", "fields": ["No. of Points"], "number": 11, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Number of suggestion boxes and logbooks", "fields": ["No. of Suggestion Boxes", "Last opened On", "Recent Suggestion received for"], "number": 12, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Number of rooms and room size", "fields": ["No. of Rooms", "Room Size", "No. of persons per room"], "number": 13, "globalNumber": null}, {"section": "DORMITORY-RELATED DOCUMENTS – IF PROVIDED", "title": "Percentage of employees accommodated in dormitory", "fields": [], "number": 14, "globalNumber": null}]}], "standalone": [{"title": "Building Description", "fields": ["Total area", "Built-up area"]}, {"title": "Building / Floor Details", "fields": ["Total No. of Buildings", "Building No/Name", "Total No. of Floors", "Floor No.", "Floor Description"]}, {"title": "Certification Details", "fields": ["Total No. of certifications/Audits", "Certification Name", "Certificate No.", "Issued On", "Valid till", "Certified By"]}, {"title": "Youngest Employee Details", "fields": ["Employee Name", "Employee ID", "Department", "Designation", "Date of Joining", "Date of Birth"]}], "special": {"19": {"type": "shifts", "fields": ["Shift Name", "Shift Start Time", "Shift End Time", "Lunch Break", "Tea Breaks", "Weekly Off"]}, "35": {"type": "workforce", "categories": ["Staffs", "On-roll/Permanent Workers", "Contract Workers", "Temporary Workers", "Trainees", "Apprentices", "Agency Workers"]}, "42": {"type": "monthly", "fields": ["Remitted On", "Remitted Amount", "Receipt No"], "groups": ["ESI", "EPF"]}, "45": {"type": "repeat", "fields": ["Employee Name", "Date of Joining", "Date of Leaving", "Wages Paid", "Leave with Wages Paid", "Gratuity Paid", "Total Amount Paid"]}, "48": {"type": "meetings", "fields": ["Meeting Date", "No. of Management Representatives", "No. of Workers Representatives"], "count": 3}, "51": {"type": "meetings", "fields": ["Meeting Date", "No. of Management Representatives", "No. of Workers Representatives"], "count": 3}, "52": {"type": "meetings", "fields": ["Meeting Date", "No. of Management Representatives", "No. of Workers Representatives"], "count": 3}, "53": {"type": "meetings", "fields": ["Meeting Date", "No. of Management Representatives", "No. of Workers Representatives"], "count": 3}, "54": {"type": "meetings", "fields": ["Meeting Date", "No. of Preceding Officer", "Name of the External Member", "External Member Organization Name", "No. of Workers Representatives"], "count": 3}, "71": {"type": "drills", "fields": ["Drill Date", "No. of Persons Participated", "Total Time Taken for Drill", "Conducted in Shift"], "count": 3}, "77": {"type": "labtests", "groups": ["Ambient Air Monitoring", "Noise Monitoring", "Indoor Air Quality", "Illumination", "Stack Monitoring"], "fields": ["Monitoring Date", "Report No", "Test Done Through"]}, "88": {"type": "monthly", "fields": ["Total Units Consumed"], "groups": ["Electricity"]}}, "repeatIds": [10, 11, 12, 13, 16, 17, 20, 23, 24, 25, 26, 30, 31, 33, 34, 39, 45, 57, 58, 59, 60, 61, 62, 66, 67, 68, 77, 79, 80, 84, 86, 87]};
+const sections = APP_DATA.sections.map(s=>({title:s.title,items:s.items.map(q=>q.title),defs:s.items,dorm:s.title.toLowerCase().includes('dormitory')}));
+const standaloneDefs=APP_DATA.standalone;
+const special=APP_DATA.special;
+const repeatIds=new Set(APP_DATA.repeatIds);
+const total=sections.slice(0,-1).reduce((n,s)=>n+s.items.length,0)+sections[sections.length-1].items.length;
+const root=document.getElementById('checklist');let idx=0;let globalQ=0;
+function makeField(label,name,type='text'){const wrap=document.createElement('div');wrap.className='field';const l=document.createElement('label');l.textContent=label;let input;const inferredDate=/date|issued on|valid till|reviewed on|created on|submitted on|inspected on|agreement on|paid on|effective from|effective till|last opened on|analysis done on|approved date|approved on|monitoring date|examination on|joining|birth|leaving/i.test(label);if(type==='text'&&!inferredDate){input=document.createElement('textarea');input.rows=2;input.placeholder='Enter '+label.toLowerCase()}else{input=document.createElement('input');input.type=(type==='text'&&inferredDate)?'date':type;input.placeholder=input.type==='date'?'':'Enter '+label.toLowerCase()}input.dataset.detailField=name;wrap.append(l,input);return wrap}
+function renumberRows(host,label='Serial No.'){if(!host)return;[...host.children].forEach((row,i)=>{let serial=row.querySelector(':scope > .row-serial');if(!serial){serial=document.createElement('div');serial.className='row-serial';row.prepend(serial)}serial.textContent=label+' '+(i+1)})}
+function makeRepeater(fields,kind='repeat',count=1,numbered=false,numberLabel='Serial No.'){const box=document.createElement('div');box.className='detail-box';box.dataset.detailGroup=kind;const rows=document.createElement('div');rows.className='detail-rows';rows.dataset.rows='';if(numbered){rows.dataset.numbered='true';rows.dataset.numberLabel=numberLabel}for(let i=0;i<count;i++)addDetailRow(rows,fields);box.append(rows);const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent='+ Add Row';btn.dataset.addRow='';box.append(btn);return box}
+function addDetailRow(host,fields){const row=document.createElement('div');row.className='detail-row';fields.forEach(f=>row.append(makeField(f,f)));const del=document.createElement('button');del.type='button';del.className='remove-file';del.textContent='Remove row';del.addEventListener('click',()=>{if(host.children.length>1)row.remove();if(host.dataset.numbered==='true')renumberRows(host,host.dataset.numberLabel||'Serial No.');queueSave()});row.append(del);host.append(row);if(host.dataset.numbered==='true')renumberRows(host,host.dataset.numberLabel||'Serial No.')}
+function monthLabels(){const a=document.getElementById('scopeFrom')?.value,b=document.getElementById('scopeTo')?.value;if(!a||!b)return[];const start=new Date(a+'T12:00:00'),end=new Date(b+'T12:00:00');if(start>end)return[];const out=[];for(let i=0;i<12;i++){const d=new Date(start.getFullYear(),start.getMonth()+i,1,12);if(d>end && i>0)break;out.push(d.toLocaleString('en-IN',{month:'long',year:'numeric'}))}return out}
+function renderMonthSelects(){const months=monthLabels();['sampleMonth1','sampleMonth2','sampleMonth3'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Select month</option>'+months.map(m=>`<option value="${m}">${m}</option>`).join('');if(months.includes(old))el.value=old;});}
+function renderMonthlyRows(host,groups,fields){const box=document.createElement('div');box.className='detail-box';const labels=monthLabels();groups.forEach(group=>{const h=document.createElement('h4');h.textContent=group;box.append(h);const table=document.createElement('div');table.className='month-grid';labels.forEach((m,i)=>{const row=document.createElement('div');row.className='month-row';const title=document.createElement('strong');title.textContent=m;row.append(title);fields.forEach(f=>row.append(makeField(f,f+'_'+group+'_'+i,/on$/i.test(f)?'date':'text')));table.append(row)});box.append(table)});host.append(box)}
+function renderQuestionFields(item,q,global){const spec=special[String(global)];const fields=(q.fields||[]).filter(f=>!/^age as on/i.test(f));
+ const host=document.createElement('div');host.className='question-details';
+ if(global===35){const table=document.createElement('div');table.className='detail-box';const rows=document.createElement('div');rows.className='workforce-rows';const categories=spec.categories;function addCat(name,editable=true){const row=document.createElement('div');row.className='workforce-row';const nm=document.createElement('input');nm.value=name;nm.dataset.category='';nm.readOnly=!editable;const m=document.createElement('input');m.type='number';m.min='0';m.value='0';m.dataset.male='';const f=document.createElement('input');f.type='number';f.min='0';f.value='0';f.dataset.female='';const t=document.createElement('output');t.textContent='0';t.dataset.total='';row.append(nm,m,f,t);rows.append(row);[m,f].forEach(x=>x.addEventListener('input',()=>{t.textContent=(+m.value||0)+(+f.value||0);updateWorkforceTotal(rows);queueSave()}));}
+ const head=document.createElement('div');head.className='workforce-row workforce-head';['Category','Male','Female','Total'].forEach(v=>{const e=document.createElement('strong');e.textContent=v;head.append(e)});table.append(head,rows);categories.forEach(c=>addCat(c,false));const totalRow=document.createElement('div');totalRow.className='workforce-total';totalRow.innerHTML='<strong>Overall Total</strong><span data-grand-male>0</span><span data-grand-female>0</span><strong data-grand-total>0</strong>';table.append(totalRow);const add=document.createElement('button');add.type='button';add.className='secondary';add.textContent='+ Add Workforce Category';add.addEventListener('click',()=>{addCat('New Category',true);queueSave()});table.append(add);host.append(table);
+ }else if(global===42||global===88){renderMonthlyRows(host,spec.groups,spec.fields)}
+ else if(spec&&['shifts','repeat','meetings','drills','labtests'].includes(spec.type)){let fs=spec.fields||fields;let count=spec.count||1;if(spec.type==='shifts'){const countWrap=makeField('For No. of Shifts','shiftCount','number');host.append(countWrap);countWrap.querySelector('input').addEventListener('change',()=>{const n=Math.max(1,Math.min(20,+countWrap.querySelector('input').value||1));const target=host.querySelector('[data-shiftrows]');target.innerHTML='';for(let i=0;i<n;i++)addDetailRow(target,fs);renumberRows(target,'Shift No.');queueSave()});const rows=document.createElement('div');rows.dataset.shiftrows='';rows.dataset.numbered='true';rows.dataset.numberLabel='Shift No.';rows.className='detail-rows';addDetailRow(rows,fs);host.append(rows)}else if(spec.type==='labtests'){spec.groups.forEach(g=>{const h=document.createElement('h4');h.textContent=g;host.append(h);host.append(makeRepeater(fs,'lab-'+g,1))})}else{const label=spec.type==='meetings'?'Meeting No.':spec.type==='drills'?'Drill No.':'Serial No.';host.append(makeRepeater(fs,spec.type,count,true,label))}}
+ else if(global===72){const box=document.createElement('div');box.className='detail-box equipment-list';fields.forEach((f,i)=>{const row=document.createElement('div');row.className='equipment-list-row';const serial=document.createElement('div');serial.className='row-serial';serial.textContent='Equipment '+(i+1);row.append(serial,makeField(f,f));box.append(row)});host.append(box);addExtraEquipment(host,'Q72')}
+ else if(fields.length){const rep=repeatIds.has(global);host.append(makeRepeater(fields,rep?'repeat':'single',1,rep,'Serial No.'));const b=host.querySelector('[data-add-row]');if(!rep&&b)b.remove();}
+
+ if(global===89){/* regular final item stays ordinary */}
+ if(global===999){};
+ if(host.children.length)item.append(host);
+}
+
+function addExtraEquipment(host,scope){const box=document.createElement('div');box.className='equipment-extra detail-box';const title=document.createElement('h4');title.textContent='Additional Equipment (if required)';box.append(title);const rows=document.createElement('div');rows.className='detail-rows';rows.dataset.rows='';box.append(rows);const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent='+ Add Equipment';btn.addEventListener('click',()=>{const row=document.createElement('div');row.className='detail-row';row.append(makeField('Equipment Name','extraEquipmentName_'+scope+'_'+rows.children.length),makeField('Quantity / Details','extraEquipmentQty_'+scope+'_'+rows.children.length));const rm=document.createElement('button');rm.type='button';rm.className='remove-file';rm.textContent='Remove';rm.addEventListener('click',()=>{row.remove();queueSave()});row.append(rm);rows.append(row);queueSave()});box.append(btn);host.append(box)}
+function renderDormitoryFields(item,q,n){const host=document.createElement('div');host.className='question-details';if(n===8){const box=document.createElement('div');box.className='detail-box equipment-list';(q.fields||[]).forEach((f,i)=>{const row=document.createElement('div');row.className='equipment-list-row';const serial=document.createElement('div');serial.className='row-serial';serial.textContent='Equipment '+(i+1);row.append(serial,makeField(f,f));box.append(row)});addExtraEquipment(box,'D8');host.append(box)}else if((q.fields||[]).length){host.append(makeRepeater(q.fields,'dormitory-'+n,n===7?3:1,n===7,n===7?'Drill No.':'Serial No.'));const add=host.querySelector('[data-add-row]');if(add)add.remove()}else{const box=document.createElement('div');box.className='detail-box';box.append(makeField('Percentage of employees accommodated in dormitory','Dormitory Percentage'));host.append(box)}item.append(host)}
+sections.forEach((s,si)=>{const sec=document.createElement('section');sec.className='section';sec.dataset.section=s.title;const h=document.createElement('h2');h.textContent=s.title+(s.dorm?' (if provided; optional section)':'');sec.appendChild(h);
+ s.defs.forEach((q,qi)=>{idx++;const isDorm=s.dorm;const item=document.createElement('article');item.className='item';const display=isDorm?qi+1:++globalQ;item.dataset.index=idx;item.dataset.section=s.title;item.dataset.question=q.title;item.dataset.displayNumber=display;item.dataset.globalNumber=isDorm?'D'+(qi+1):globalQ;
+ const question=document.createElement('div');question.className='question';const num=document.createElement('span');num.className='qnum';num.textContent=(isDorm?'D'+(qi+1):globalQ)+'.';question.append(num,document.createTextNode(q.title));item.appendChild(question);
+ const group=document.createElement('div');group.className='response';['Yes','Partial Yes','No','NA'].forEach(v=>{const lab=document.createElement('label');const radio=document.createElement('input');radio.type='radio';radio.name='answer_'+idx;radio.value=v;radio.dataset.answer='';lab.append(radio,document.createTextNode(v));group.appendChild(lab)});item.appendChild(group);
+ if(!isDorm)renderQuestionFields(item,q,globalQ);else renderDormitoryFields(item,q,qi+1);
+ if(!isDorm){const fieldMap={12:{'Inspection No':'License No.','Inspected on':'Issued on:','For Boiler capacity':'For Boiler Capacity'},20:{'Issued Date':'Issued on:'},40:{'Issued Date':'Issued on:'}};const fm=fieldMap[globalQ]||{};item.querySelectorAll('[data-detail-field]').forEach(el=>{const old=el.dataset.detailField;if(fm[old]){el.dataset.detailField=fm[old];const lab=el.parentElement.querySelector('label');if(lab)lab.textContent=fm[old];}});if([12,20,40,79,80].includes(globalQ)){const row=item.querySelector('.detail-row');if(row){let valid=[...row.querySelectorAll('[data-detail-field]')].find(x=>/^valid till:?$/i.test(x.dataset.detailField));if(!valid){valid=makeField('Valid till:','Valid till:');row.append(valid)}const issued=[...row.querySelectorAll('[data-detail-field]')].find(x=>/^(issued on:?|inspected on:?|inspection date:?|issued date)$/i.test(x.dataset.detailField));if(issued)issued.parentElement.after(valid)}}if([23,24].includes(globalQ)){const row=item.querySelector('.detail-row');if(row){const issued=[...row.querySelectorAll('[data-detail-field]')].find(x=>x.dataset.detailField==='Issued on');const f=makeField('Valid till:','Valid till:');if(issued)issued.parentElement.after(f);else row.append(f)}}if(globalQ===22){const dates=[...item.querySelectorAll('[data-detail-field]')].find(x=>x.dataset.detailField==='Holidays Dates');if(dates){dates.type='text';dates.removeAttribute('rows');dates.placeholder='Enter holiday dates (free text)';}}}
+ const remarks=document.createElement('div');remarks.className='remarks';const lab=document.createElement('label');lab.textContent='Auditor Remarks';const ta=document.createElement('textarea');ta.placeholder='Enter observations / remarks...';ta.required=true;ta.dataset.remark='';remarks.append(lab,ta);item.appendChild(remarks);
+ const evidence=document.createElement('div');evidence.className='evidence is-hidden';evidence.dataset.evidenceFor=idx;const evHead=document.createElement('div');evHead.className='evidence-head';evHead.textContent='Supporting Evidence (Photos / Documents)';const fileInput=document.createElement('input');fileInput.type='file';fileInput.multiple=true;fileInput.accept='image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt';const captureRow=document.createElement('div');captureRow.className='capture-row';const captureLabel=document.createElement('label');captureLabel.className='capture-button';captureLabel.textContent='📷 Capture photo page';const captureInput=document.createElement('input');captureInput.type='file';captureInput.accept='image/*';captureInput.capture='environment';captureInput.multiple=false;captureInput.dataset.captureEvidence='';captureLabel.append(captureInput);captureRow.append(captureLabel);const captureFinish=document.createElement('button');captureFinish.type='button';captureFinish.className='secondary';captureFinish.textContent='Convert to PDF & Upload';captureFinish.dataset.finishCapture='';captureFinish.style.display='none';captureRow.append(captureFinish);const captureStatus=document.createElement('div');captureStatus.className='capture-status';captureStatus.dataset.captureStatus='';const capturePreview=document.createElement('div');capturePreview.className='photo-doc-pages';capturePreview.dataset.capturePreview='';const evNote=document.createElement('div');evNote.className='evidence-note';evNote.textContent='Upload multiple files or capture document pages one by one. Add a caption to each evidence item.';const fileList=document.createElement('div');fileList.className='evidence-list';fileList.dataset.evidenceList='';evidence.append(evHead,fileInput,captureRow,captureStatus,capturePreview,evNote,fileList);item.append(evidence);sec.append(item);
+ });root.append(sec);
+});
+// Independent sections after Dormitory, as requested. Their data fields also follow Yes / Partial Yes visibility.
+standaloneDefs.forEach((s,si)=>{
+ const sec=document.createElement('section');sec.className='section';sec.dataset.section=s.title;
+ const h=document.createElement('h2');h.textContent=s.title;sec.append(h);
+ const item=document.createElement('article');item.className='item';item.dataset.index='S'+(si+1);item.dataset.section=s.title;item.dataset.question=s.title;item.dataset.displayNumber='';
+ const q=document.createElement('div');q.className='question';q.textContent=s.title;item.append(q);
+ const response=document.createElement('div');response.className='response';['Yes','Partial Yes','No','NA'].forEach(v=>{const lab=document.createElement('label');const radio=document.createElement('input');radio.type='radio';radio.name='answer_standalone_'+si;radio.value=v;radio.dataset.answer='';lab.append(radio,document.createTextNode(v));response.append(lab)});item.append(response);
+ const details=document.createElement('div');details.className='question-details';const fields=s.fields;
+ if(si===0){const box=document.createElement('div');box.className='detail-box';fields.forEach(f=>box.append(makeField(f,f)));details.append(box)}
+ else if(si===1){const box=document.createElement('div');box.className='detail-box';const count=makeField('Total No. of Buildings','buildingCount','number');box.append(count);const rows=document.createElement('div');rows.dataset.buildings='';box.append(rows);function rebuild(){rows.innerHTML='';let n=Math.max(0,Math.min(30,+count.querySelector('input').value||0));for(let b=0;b<n;b++){const sub=document.createElement('div');sub.className='detail-box';sub.append(makeField('Building No / Name','building_'+b));const fc=makeField('Total No. of Floors','floorCount_'+b,'number');sub.append(fc);const floors=document.createElement('div');floors.dataset.floors='';sub.append(floors);fc.querySelector('input').addEventListener('change',()=>{floors.innerHTML='';for(let f=0;f<Math.min(50,+fc.querySelector('input').value||0);f++){const row=document.createElement('div');row.className='detail-row';row.append(makeField('Floor No.','floorNo_'+b+'_'+f),makeField('Floor Description','floorDesc_'+b+'_'+f));floors.append(row)}queueSave()});rows.append(sub)}}count.querySelector('input').addEventListener('change',rebuild);details.append(box)}
+ else if(si===2){const box=document.createElement('div');box.className='detail-box';const count=makeField('Total No. of Certifications / Audits','certificationCount','number');box.append(count);const rows=document.createElement('div');rows.dataset.certifications='';box.append(rows);function buildCerts(){rows.innerHTML='';const n=Math.max(0,Math.min(100,+count.querySelector('input').value||0));for(let c=0;c<n;c++){const row=document.createElement('div');row.className='certification-row';const serial=document.createElement('div');serial.className='row-serial';serial.textContent='Certification No. '+(c+1);row.append(serial);const fieldsRow=document.createElement('div');fieldsRow.className='detail-row';['Certification Name','Certificate No.','Issued On','Valid Till','Certified By'].forEach(f=>fieldsRow.append(makeField(f,f+'_'+c)));row.append(fieldsRow);rows.append(row)}}count.querySelector('input').addEventListener('change',()=>{buildCerts();queueSave()});details.append(box)}
+ else if(si===3){const box=document.createElement('div');box.className='detail-box';fields.forEach(f=>box.append(makeField(f,f)));const age=document.createElement('div');age.className='age-results';age.innerHTML='<p>Age on Date of Joining: <strong data-age-doj>—</strong></p><p>Age on Audit Start Date: <strong data-age-audit>—</strong></p>';box.append(age);const dob=box.querySelector('[data-detail-field="Date of Birth"]'),doj=box.querySelector('[data-detail-field="Date of Joining"]');[dob,doj].forEach(el=>el.addEventListener('change',()=>calcYoungestAge(box)));details.append(box)}
+ item.append(details);
+ const remarks=document.createElement('div');remarks.className='remarks';const rl=document.createElement('label');rl.textContent='Auditor Remarks';const rt=document.createElement('textarea');rt.dataset.remark='';rt.required=true;rt.placeholder='Enter observations / remarks...';remarks.append(rl,rt);item.append(remarks);
+ sec.append(item);root.append(sec);
+});
+const finalRemarks=document.createElement('section');finalRemarks.className='section';finalRemarks.dataset.section='Audit Remarks / Follow-up';const rh=document.createElement('h2');rh.textContent='Audit Remarks / Follow-up';finalRemarks.append(rh);const ri=document.createElement('article');ri.className='final-remarks-item';ri.dataset.index='FINAL';ri.dataset.section='Audit Remarks / Follow-up';['Auditor’s observations','Documents reviewed','Non-conformities / gaps identified','Corrective action / follow-up required'].forEach((label,i)=>{const w=document.createElement('div');w.className='remarks';const l=document.createElement('label');l.textContent=label;const t=document.createElement('textarea');t.dataset.finalRemark=String(i);t.placeholder='Enter '+label.toLowerCase();t.rows=3;w.append(l,t);ri.append(w)});finalRemarks.append(ri);root.append(finalRemarks);
+fitAllTextareas(root);
+function updateWorkforceTotal(rows){let m=0,f=0;rows.querySelectorAll('.workforce-row:not(.workforce-head)').forEach(r=>{m+=+r.querySelector('[data-male]').value||0;f+=+r.querySelector('[data-female]').value||0});const wrap=rows.parentElement;wrap.querySelector('[data-grand-male]').textContent=m;wrap.querySelector('[data-grand-female]').textContent=f;wrap.querySelector('[data-grand-total]').textContent=m+f}
+function calcAge(d1,d2){if(!d1||!d2)return '—';let a=new Date(d1+'T12:00:00'),b=new Date(d2+'T12:00:00');if(a>b)return 'Invalid date';let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;let prev=new Date(b.getFullYear(),b.getMonth(),0);d+=prev.getDate()}if(m<0){y--;m+=12}return `${y} years, ${m} months, ${d} days`}
+function calcYoungestAge(box){const dob=box.querySelector('input[data-detail-field="Date of Birth"]')?.value,doj=box.querySelector('input[data-detail-field="Date of Joining"]')?.value;box.querySelector('[data-age-doj]').textContent=calcAge(dob,doj);box.querySelector('[data-age-audit]').textContent=calcAge(dob,document.getElementById('auditStart').value)}
+function updateAuditScope(){renderMonthSelects();document.querySelectorAll('.item').forEach(item=>{const n=String(item.dataset.globalNumber||'');if(n==='42'||n==='88'){const host=item.querySelector('.question-details');if(host){const previous={};host.querySelectorAll('[data-detail-field]').forEach(el=>previous[el.dataset.detailField]=el.value);host.innerHTML='';const sp=special[n];renderMonthlyRows(host,sp.groups,sp.fields);host.querySelectorAll('[data-detail-field]').forEach(el=>{if(previous[el.dataset.detailField]!==undefined)el.value=previous[el.dataset.detailField]})}}});}
+function validateDates(show=true){const ids=['auditStart','auditEnd','windowStart','windowEnd','scopeFrom','scopeTo'];for(const id of ids){if(!document.getElementById(id).value){if(show)alert('Please complete all mandatory audit dates before proceeding.');document.getElementById(id).focus();return false}}const a=new Date(document.getElementById('scopeFrom').value+'T12:00:00'),b=new Date(document.getElementById('scopeTo').value+'T12:00:00');const expected=new Date(a);expected.setMonth(expected.getMonth()+12);expected.setDate(expected.getDate()-1);if(expected.toDateString()!==b.toDateString()){if(show)alert('Audit Scope must cover exactly 12 months. Please correct the Audit Scope From and To dates.');document.getElementById('scopeTo').focus();return false}return true}
+const storageKey='socialAuditComprehensive_v1';
+function formStorageKey(id=activeAuditId){return storageKey+'_'+id;}
+const dbName='socialAuditComprehensiveEvidence_v1';
+const dbStore='records';
+const auditIndexKey='socialAuditComprehensiveManager_index_v1';
+const activeAuditKey='socialAuditComprehensiveManager_active_v1';
+let activeAuditId=localStorage.getItem(activeAuditKey)||'audit_default';
+let evidenceData={};
+const captureDrafts={};
+let dbPromise;
+function openEvidenceDB(){
+ if(!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB is not available in this browser.'));
+ if(!dbPromise) dbPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open(dbName,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(dbStore))db.createObjectStore(dbStore)};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+ return dbPromise;
+}
+async function dbGet(key=activeAuditId){
+ const db=await openEvidenceDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction(dbStore,'readonly');const req=tx.objectStore(dbStore).get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
+}
+async function dbPut(value,key=activeAuditId){
+ const db=await openEvidenceDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction(dbStore,'readwrite');tx.objectStore(dbStore).put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+}
+async function dbClear(key=activeAuditId){
+ const db=await openEvidenceDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction(dbStore,'readwrite');tx.objectStore(dbStore).delete(key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});
+}
+
+function autoFitTextarea(el){if(!el||el.tagName!=='TEXTAREA')return;el.style.height='auto';el.style.height=Math.max(el.scrollHeight,el.classList.contains('remarks')?76:44)+'px'}
+function fitAllTextareas(root=document){root.querySelectorAll('textarea').forEach(autoFitTextarea)}
+document.addEventListener('input',e=>{if(e.target.matches('textarea')){autoFitTextarea(e.target);queueSave()}});
+window.addEventListener('resize',()=>fitAllTextareas());
+
+function collect(){const data={meta:{},answers:{},finalRemarks:{}};document.querySelectorAll('[data-meta]').forEach(x=>data.meta[x.id]=x.value);document.querySelectorAll('[data-final-remark]').forEach(x=>data.finalRemarks[x.dataset.finalRemark]=x.value);document.querySelectorAll('.item').forEach(item=>{const id=item.dataset.index;const details={};item.querySelectorAll('[data-detail-field]').forEach(x=>details[x.dataset.detailField]=x.value);item.querySelectorAll('.detail-row').forEach((row,i)=>{row.querySelectorAll('[data-detail-field]').forEach(x=>details[x.dataset.detailField+'_'+i]=x.value)});const workforce=[...item.querySelectorAll('.workforce-row:not(.workforce-head)')].map(r=>({category:r.querySelector('[data-category]')?.value||'',male:r.querySelector('[data-male]')?.value||0,female:r.querySelector('[data-female]')?.value||0}));data.answers[id]={answer:item.querySelector('input[data-answer]:checked')?.value||'',remark:item.querySelector('[data-remark]')?.value||'',details,workforce}});return data}
+
+function restoreDynamicExtras(item,details){const groups=new Set();Object.keys(details||{}).forEach(k=>{const m=k.match(/^extraEquipmentName_(Q72|D8)_(\d+)$/);if(m)groups.add(m[1])});groups.forEach(group=>{const host=item.querySelector('.equipment-extra');if(!host)return;const rows=host.querySelector('[data-rows]'),btn=host.querySelector('button');const max=Math.max(...Object.keys(details).map(k=>{const m=k.match(new RegExp('^extraEquipmentName_'+group+'_(\\d+)$'));return m?Number(m[1])+1:0}));while(rows.children.length<max)btn.click()})}
+function apply(data){if(!data)return;Object.entries(data.meta||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});renderMonthSelects();updateAuditScope();Object.entries(data.finalRemarks||{}).forEach(([k,v])=>{const el=document.querySelector('[data-final-remark="'+k+'"]');if(el)el.value=v});Object.entries(data.answers||{}).forEach(([id,v])=>{const item=document.querySelector(`.item[data-index="${id}"]`);if(!item)return;if(v.answer){const r=[...item.querySelectorAll('input[data-answer]')].find(x=>x.value===v.answer);if(r)r.checked=true}const rem=item.querySelector('[data-remark]');if(rem)rem.value=v.remark||'';restoreDynamicExtras(item,v.details||{});Object.entries(v.details||{}).forEach(([k,val])=>{const el=[...item.querySelectorAll('[data-detail-field]')].find(x=>x.dataset.detailField===k);if(el)el.value=val});if(v.workforce?.length){const rows=item.querySelector('.workforce-rows');if(rows){const add=rows.parentElement.querySelector('button');v.workforce.forEach((w,i)=>{let r=rows.children[i];if(!r&&add){add.click();r=rows.children[i]}if(r){r.querySelector('[data-category]').value=w.category;r.querySelector('[data-male]').value=w.male;r.querySelector('[data-female]').value=w.female;r.querySelector('[data-total]').textContent=(+w.male||0)+(+w.female||0)}});updateWorkforceTotal(rows)}}});updateAllEvidenceVisibility();fitAllTextareas();updateStats()}
+function saveText(show=true){
+ try{
+  const form=collect(),serialized=JSON.stringify(form);
+  // Keep a synchronous, per-factory copy. This is the fastest recovery path on mobile.
+  localStorage.setItem(formStorageKey(),serialized);
+  // Retain the legacy key for backward compatibility with older single-audit builds.
+  localStorage.setItem(storageKey,serialized);
+  // Update the audit list synchronously too, so the manager has a recent timestamp/name.
+  updateAuditIndex(form);
+  if(show)document.getElementById('saveStatus').textContent='Form details saved on this device.';
+  return true;
+ }catch(e){
+  const status=document.getElementById('saveStatus');
+  if(status)status.textContent='Browser storage failed. Keep this page open and export a JSON backup.';
+  return false;
+ }
+}
+let saveTimer;
+let saveInProgress=Promise.resolve();
+// Prevent pagehide/visibility autosave from recreating data during an intentional clear.
+let clearingAudit=false;
+function queueSave(){
+ // Save text synchronously on every edit; do not rely only on a delayed timer.
+ saveText(false);
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(()=>{saveAll(true)},250);
+}
+async function saveAll(show=true){
+ saveText(false);
+ const form=collect();
+ // Serialize IndexedDB writes so rapid edits/evidence changes cannot overtake one another.
+ saveInProgress=saveInProgress.catch(()=>{}).then(async()=>{
+  try{
+   await dbPut({form,evidence:evidenceData});
+   updateAuditIndex(form);
+   if(show)document.getElementById('saveStatus').textContent='Audit and evidence saved on this device.';
+  }catch(e){
+   document.getElementById('saveStatus').textContent='Form details are saved, but evidence could not be saved. Keep a JSON backup and check browser storage permissions.';
+  }
+ });
+ return saveInProgress;
+}
+// Best-effort final save when the tab is hidden or closed. localStorage is synchronous;
+// IndexedDB is also started here, though browsers may suspend background work quickly.
+document.addEventListener('visibilitychange',()=>{
+ if(clearingAudit)return;
+ if(document.visibilityState==='hidden'){
+  clearTimeout(saveTimer);saveText(false);saveAll(false);
+ }
+});
+window.addEventListener('pagehide',()=>{
+ if(clearingAudit)return;
+ clearTimeout(saveTimer);saveText(false);saveAll(false);
+});
+function renderResponseSummary(){
+ const groups={Yes:[],'Partial Yes':[],No:[],NA:[]};let unanswered=0;
+ document.querySelectorAll('.item:not([data-index^="S"]):not([data-index="FINAL"])').forEach(item=>{
+  const selected=item.querySelector('input[data-answer]:checked')?.value||'';
+  if(!selected){unanswered++;return}
+  if(groups[selected])groups[selected].push(item);
+ });
+ const yes=groups.Yes.length,partial=groups['Partial Yes'].length,no=groups.No.length,na=groups.NA.length;
+ document.getElementById('summaryCounts').textContent=`Yes: ${yes} · Partial Yes: ${partial} · No: ${no} · NA: ${na} · Unanswered: ${unanswered}`;
+ const host=document.getElementById('summaryLists');host.replaceChildren();
+ ['Yes','Partial Yes','No','NA'].forEach(status=>{
+  const section=document.createElement('section');section.className='summary-group summary-'+status.toLowerCase().replace(/[^a-z]+/g,'-');
+  const heading=document.createElement('h3');heading.textContent=status+' ('+groups[status].length+')';section.appendChild(heading);
+  if(!groups[status].length){const empty=document.createElement('div');empty.className='summary-empty';empty.textContent='No questions marked '+status+'.';section.appendChild(empty)}
+  else{
+   const ul=document.createElement('ul');
+   groups[status].forEach(item=>{
+    const li=document.createElement('li');
+    const num=document.createElement('span');num.className='summary-question-number';num.textContent=item.dataset.displayNumber+'. ';
+    li.append(num,document.createTextNode(item.dataset.question+' — '+item.dataset.section));
+    ul.appendChild(li);
+   });
+   section.appendChild(ul);
+  }
+  host.appendChild(section);
+ });
+}
+function updateStats(){let yes=0,partial=0,no=0,na=0,answered=0;document.querySelectorAll('.item:not([data-index^="S"]):not([data-index="FINAL"])').forEach(i=>{const v=i.querySelector('input[data-answer]:checked')?.value;if(v){answered++;if(v==='Yes')yes++;if(v==='Partial Yes')partial++;if(v==='No')no++;if(v==='NA')na++}});document.getElementById('stats').textContent=`${answered} of ${total} answered · Yes: ${yes} · Partial Yes: ${partial} · No: ${no} · N/A: ${na}`;document.getElementById('progressBar').style.width=(answered/total*100)+'%';renderResponseSummary()}
+function renderEvidence(id){
+ const list=document.querySelector(`.item[data-index="${id}"] [data-evidence-list]`);if(!list)return;list.replaceChildren();
+ (evidenceData[id]||[]).forEach((entry,index)=>{
+  const card=document.createElement('div');card.className='evidence-file';
+  if(entry.kind==='photo-document'&&Array.isArray(entry.pages)){
+   const name=document.createElement('div');name.className='evidence-name';name.textContent=entry.name+' · '+entry.pages.length+' page(s)';card.appendChild(name);
+   const pages=document.createElement('div');pages.className='photo-doc-pages';
+   entry.pages.forEach((page,pi)=>{const wrap=document.createElement('div');wrap.className='photo-doc-page';const img=document.createElement('img');img.alt=page.name||('Page '+(pi+1));img.src=URL.createObjectURL(page.blob);wrap.appendChild(img);const label=document.createElement('small');label.textContent='Page '+(pi+1);wrap.appendChild(label);pages.appendChild(wrap)});
+   card.appendChild(pages);
+  }else{
+   if(entry.type&&entry.type.startsWith('image/')){
+    const img=document.createElement('img');img.alt=entry.name;img.src=URL.createObjectURL(entry.blob);card.appendChild(img);
+   }
+   const name=document.createElement('div');name.className='evidence-name';name.textContent=entry.name;card.appendChild(name);
+  }
+  const cap=document.createElement('textarea');cap.placeholder='Evidence description / caption';cap.value=entry.caption||'';cap.addEventListener('input',()=>{entry.caption=cap.value;queueSave()});card.appendChild(cap);
+  const remove=document.createElement('button');remove.type='button';remove.className='remove-file';remove.textContent='Remove';remove.addEventListener('click',()=>{evidenceData[id].splice(index,1);if(!evidenceData[id].length)delete evidenceData[id];renderEvidence(id);queueSave()});card.appendChild(remove);
+  list.appendChild(card);
+ });
+}
+function updateEvidenceVisibility(item){
+ const answer=item.querySelector('input[data-answer]:checked')?.value||'';
+ const show=answer==='Yes'||answer==='Partial Yes';
+ item.classList.toggle('is-active',show);
+ const panel=item.querySelector('.evidence');
+ if(panel)panel.classList.toggle('is-hidden',!show);
+ const details=item.querySelector('.question-details');if(details)details.classList.toggle('is-hidden',!show);
+ const remarks=item.querySelector('.remarks');if(remarks)remarks.classList.remove('is-hidden');
+}
+function updateAllEvidenceVisibility(){document.querySelectorAll('.item').forEach(updateEvidenceVisibility)}
+function renderCaptureDraft(id){
+ const item=document.querySelector('.item[data-index="'+id+'"]');if(!item)return;
+ const host=item.querySelector('[data-capture-preview]'),pages=captureDrafts[id]||[];host.replaceChildren();
+ pages.forEach((page,i)=>{const card=document.createElement('div');card.className='capture-preview-card';const img=document.createElement('img');img.alt='Captured page '+(i+1);img.src=URL.createObjectURL(page.blob);const label=document.createElement('small');label.textContent='Page '+(i+1);const remove=document.createElement('button');remove.type='button';remove.className='remove-file';remove.textContent='Remove';remove.dataset.removeCapturePage=String(i);card.append(img,label,remove);host.append(card)});
+ item.querySelector('[data-finish-capture]').style.display=pages.length?'inline-block':'none';
+ item.querySelector('[data-capture-status]').textContent=pages.length?pages.length+' page(s) ready. Check the order, remove any unwanted page, then convert to one PDF.':'';
+}
+function loadImageFromBlob(blob){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('A captured page could not be read. Please retake it.'))};img.src=url})}
+function canvasJpeg(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not process a captured page.')),'image/jpeg',0.88))}
+function joinBytes(parts){const n=parts.reduce((a,b)=>a+b.length,0),out=new Uint8Array(n);let o=0;for(const b of parts){out.set(b,o);o+=b.length}return out}
+async function capturedPagesToPdf(pages){
+ const enc=new TextEncoder(),parts=[],offsets=[0];let length=0;
+ const add=(b)=>{parts.push(b);length+=b.length};const ascii=t=>enc.encode(t);
+ add(ascii('%PDF-1.4\n%âãÏÓ\n'));
+ const pageRefs=pages.map((_,i)=>`${3+i*3} 0 R`).join(' ');
+ const objects=[];
+ objects.push([1,ascii('<< /Type /Catalog /Pages 2 0 R >>')]);
+ objects.push([2,ascii(`<< /Type /Pages /Kids [${pageRefs}] /Count ${pages.length} >>`)]);
+ for(let i=0;i<pages.length;i++){
+  const img=await loadImageFromBlob(pages[i].blob);
+  const maxW=1600,maxH=2200,scale=Math.min(1,maxW/img.naturalWidth,maxH/img.naturalHeight);
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  canvas.getContext('2d',{alpha:false}).drawImage(img,0,0,canvas.width,canvas.height);
+  const jpg= new Uint8Array(await (await canvasJpeg(canvas)).arrayBuffer());
+  const pageObj=3+i*3,imgObj=pageObj+1,contentObj=pageObj+2;
+  const pw=595.28,ph=841.89,fit=Math.min(pw/canvas.width,ph/canvas.height),w=canvas.width*fit,h=canvas.height*fit,x=(pw-w)/2,y=(ph-h)/2;
+  objects.push([pageObj,ascii(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im${i} ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>`)]);
+  objects.push([imgObj,{stream:jpg,dict:`/Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode` }]);
+  const cmd=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im${i} Do Q`;
+  objects.push([contentObj,{stream:ascii(cmd),dict:''}]);
+ }
+ for(const [id,body] of objects){offsets[id]=length; if(body.stream){const head=ascii(`${id} 0 obj\n<< ${body.dict} /Length ${body.stream.length} >>\nstream\n`);add(head);add(body.stream);add(ascii('\nendstream\nendobj\n'))}else{add(ascii(`${id} 0 obj\n`));add(body);add(ascii('\nendobj\n'))}}
+ const xref=length,max=objects.length+1;add(ascii(`xref\n0 ${max}\n0000000000 65535 f \n`));for(let i=1;i<max;i++)add(ascii(String(offsets[i]).padStart(10,'0')+' 00000 n \n'));add(ascii(`trailer\n<< /Size ${max} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`));
+ return new Blob([joinBytes(parts)],{type:'application/pdf'});
+}
+document.getElementById('checklist').addEventListener('change',async e=>{
+ if(e.target.matches('input[data-answer]')){
+  const item=e.target.closest('.item');updateEvidenceVisibility(item);updateStats();queueSave();
+ }
+ if(e.target.matches('.evidence input[type=file]:not([data-capture-evidence])')){
+  const id=e.target.closest('.item').dataset.index;const files=[...e.target.files];
+  if(!files.length)return;
+  evidenceData[id]=evidenceData[id]||[];
+  for(const file of files){evidenceData[id].push({name:file.name,type:file.type||'application/octet-stream',blob:file})}
+  e.target.value='';renderEvidence(id);await saveAll();
+ }
+ if(e.target.matches('input[data-capture-evidence]')){
+  const id=e.target.closest('.item').dataset.index;const files=[...e.target.files];e.target.value='';
+  if(!files.length)return;
+  captureDrafts[id]=captureDrafts[id]||[];
+  captureDrafts[id].push(...files.map((file)=>({name:file.name||('Page_'+(captureDrafts[id].length+1)+'.jpg'),type:file.type||'image/jpeg',blob:file})));
+  const item=e.target.closest('.item');
+  renderCaptureDraft(id);
+ }
+});
+document.getElementById('checklist').addEventListener('click',async e=>{
+ const removePage=e.target.closest('[data-remove-capture-page]');
+ if(removePage){const item=removePage.closest('.item'),id=item.dataset.index;captureDrafts[id].splice(Number(removePage.dataset.removeCapturePage),1);renderCaptureDraft(id);return}
+ const finish=e.target.closest('[data-finish-capture]');if(!finish)return;
+ const item=finish.closest('.item'),id=item.dataset.index,pages=captureDrafts[id]||[];
+ if(!pages.length)return;
+ finish.disabled=true;finish.textContent='Converting…';item.querySelector('[data-capture-status]').textContent='Creating a single PDF from '+pages.length+' page(s)…';
+ try{
+  const pdf=await capturedPagesToPdf(pages);const existing=(evidenceData[id]||[]).filter(x=>/^Captured Document \d+\.pdf$/.test(x.name||'')).length;
+  evidenceData[id]=evidenceData[id]||[];evidenceData[id].push({name:'Captured Document '+(existing+1)+'.pdf',type:'application/pdf',blob:pdf});
+  delete captureDrafts[id];item.querySelector('[data-capture-preview]').replaceChildren();finish.style.display='none';item.querySelector('[data-capture-status]').textContent='Converted successfully. One PDF ('+pages.length+' page(s)) uploaded to this question.';
+  renderEvidence(id);await saveAll();
+ }catch(err){item.querySelector('[data-capture-status]').textContent='PDF conversion failed: '+err.message+' Please try again.'}
+ finally{finish.disabled=false;finish.textContent='Convert to PDF & Upload'}
+});
+root.addEventListener('input',e=>{if(e.target.matches('[data-remark], [data-detail-field], [data-category], [data-final-remark]'))queueSave()});
+root.addEventListener('click',e=>{const b=e.target.closest('[data-add-row]');if(b){const host=b.parentElement.querySelector('[data-rows]');const fields=[...host.querySelector('.detail-row').querySelectorAll('[data-detail-field]')].map(x=>x.dataset.detailField.replace(/_\d+$/,''));addDetailRow(host,fields);if(host.dataset.numbered==='true')renumberRows(host,host.dataset.numberLabel||'Serial No.');queueSave()}});
+document.querySelectorAll('[data-meta]').forEach(el=>el.addEventListener('change',()=>{if(['scopeFrom','scopeTo'].includes(el.id)){updateAuditScope();}if(['sampleMonth1','sampleMonth2','sampleMonth3'].includes(el.id)){const vals=['sampleMonth1','sampleMonth2','sampleMonth3'].map(id=>document.getElementById(id).value).filter(Boolean);if(new Set(vals).size!==vals.length){alert('Please select three different sampled months.');el.value=''}}queueSave()}));
+document.getElementById('auditStart').addEventListener('change',()=>document.querySelectorAll('.age-results').forEach(age=>{const box=age.closest('.detail-box');if(box)calcYoungestAge(box)}));
+document.querySelectorAll('[data-meta]').forEach(x=>{
+ x.addEventListener('input',()=>queueSave());
+ x.addEventListener('change',()=>queueSave());
+});
+document.getElementById('saveBtn').addEventListener('click',()=>{if(validateDates(true))saveAll(true)});
+document.getElementById('pdfBtn').addEventListener('click',async()=>{
+ if(!validateDates(true))return; await saveAll(false);
+ // Wait briefly for image decoding so printed pages include uploaded photos.
+ const imgs=[...document.querySelectorAll('.evidence-file img')];
+ await Promise.all(imgs.map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
+ window.print();
+});
+document.getElementById('sectionPdfBtn').addEventListener('click',async()=>{if(!validateDates(true))return;const names=[...document.querySelectorAll('.section[data-section]')].map(s=>s.dataset.section);const pick=prompt('Enter exact section name to print:\n'+names.join('\n'));if(!pick)return;document.querySelectorAll('.section').forEach(s=>s.classList.toggle('print-hide',s.dataset.section!==pick));window.print();setTimeout(()=>document.querySelectorAll('.section').forEach(s=>s.classList.remove('print-hide')),500)});
+
+document.getElementById('clearBtn').addEventListener('click',async()=>{
+ if(clearingAudit)return;
+ if(!confirm('Clear ALL entries, audit details, remarks, dynamic rows and uploaded evidence for this factory audit on this device? Other factory audits will not be affected. This cannot be undone unless you have a backup.'))return;
+ // Lock out every autosave path BEFORE waiting or deleting. pagehide fires on reload,
+ // and without this guard it used to write the just-cleared form straight back again.
+ clearingAudit=true;
+ clearTimeout(saveTimer);
+ try{await saveInProgress}catch(e){}
+ // Remove the active factory snapshots from both localStorage and IndexedDB.
+ try{localStorage.removeItem(formStorageKey(activeAuditId));}catch(e){}
+ try{localStorage.removeItem(storageKey);}catch(e){}
+ try{await dbClear(activeAuditId)}catch(e){
+  clearingAudit=false;
+  document.getElementById('saveStatus').textContent='Could not clear this audit from browser storage: '+(e.message||e);
+  return;
+ }
+ // Older single-audit builds stored a second IndexedDB record under the key "current".
+ // The migration routine can otherwise restore that record after clearing audit_default.
+ if(activeAuditId==='audit_default'){
+  try{await dbClear('current')}catch(e){}
+ }
+ evidenceData={};Object.keys(captureDrafts).forEach(k=>delete captureDrafts[k]);
+ // Reset the live DOM immediately as well as storage, so the user sees a blank form
+ // without depending on a browser hard refresh or a service-worker cache update.
+ clearVisibleForm();
+ // The next load starts from a genuinely blank form; no stale details remain in DOM.
+ location.reload();
+});
+
+function formatBytes(bytes){
+ if(!Number.isFinite(bytes))return '';
+ if(bytes<1024)return bytes+' B';
+ if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' KB';
+ return (bytes/(1024*1024)).toFixed(1)+' MB';
+}
+function makeGalleryButton(label,handler){
+ const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.addEventListener('click',handler);return b;
+}
+function safeFilePart(value){
+ return String(value||'Evidence').normalize('NFKC')
+  .replace(/[\\/:*?"<>|\u0000-\u001F]/g,' ')
+  .replace(/\s+/g,' ').trim().replace(/[. ]+$/,'').slice(0,120)||'Evidence';
+}
+function fileExtension(entry){
+ const match=String(entry.name||'').match(/\.([a-z0-9]{1,10})$/i);
+ if(match)return '.'+match[1].toLowerCase();
+ const mime=(entry.type||'').toLowerCase();
+ const map={'application/pdf':'.pdf','image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/heic':'.heic','image/heif':'.heif','application/msword':'.doc','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'.docx','application/vnd.ms-excel':'.xls','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'.xlsx','text/plain':'.txt'};
+ return map[mime]||'';
+}
+function questionEvidenceName(id){
+ const item=document.querySelector('.item[data-index="'+CSS.escape(String(id))+'"]');
+ const raw=item?.dataset.question||('Checklist item '+id);
+ const preferred=raw.split(/\s*\/\s*/)[0].split(/\s+[–—-]\s+/)[0];
+ return safeFilePart(preferred);
+}
+function evidenceDownloadName(id,entry,index=0,pageIndex=null){
+ const base=questionEvidenceName(id);
+ if(pageIndex!==null)return base+'_Page_'+String(pageIndex+1).padStart(2,'0')+(fileExtension(entry)||'.jpg');
+ return base+(index?'_'+(index+1):'')+fileExtension(entry);
+}
+function triggerBlobDownload(blob,filename){
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function openEvidenceFile(entry,downloadOnly=false,downloadName=entry.name){
+ const url=URL.createObjectURL(entry.blob);
+ if(downloadOnly){
+  const a=document.createElement('a');a.href=url;a.download=downloadName;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }else{
+  const w=window.open(url,'_blank');
+  if(!w){const a=document.createElement('a');a.href=url;a.download=downloadName;a.textContent='Download '+downloadName;document.getElementById('galleryContent').appendChild(a)}
+  setTimeout(()=>URL.revokeObjectURL(url),5*60*1000);
+ }
+}
+// Create a standards-compliant ZIP archive (STORE/no compression) in-browser.
+// Headers are written explicitly with DataView to avoid malformed byte layouts.
+function zipConcat(parts){
+ const total=parts.reduce((n,p)=>n+p.length,0),out=new Uint8Array(total);let at=0;
+ for(const part of parts){out.set(part,at);at+=part.length}return out;
+}
+function zipHeader(size){return new Uint8Array(size)}
+function zipWrite16(view,offset,value){view.setUint16(offset,value,true)}
+function zipWrite32(view,offset,value){view.setUint32(offset,value>>>0,true)}
+// CRC-32 required by ZIP readers such as Windows Explorer.
+const ZIP_CRC_TABLE=(()=>{const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);table[n]=c>>>0;}return table;})();
+function zipCrc32(bytes){let crc=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)crc=ZIP_CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0;}
+async function makeEvidenceZip(files){
+ if(!files.length)throw new Error('No evidence files were supplied for ZIP creation.');
+ if(files.length>65535)throw new Error('Too many evidence files for a standard ZIP archive.');
+ const encoder=new TextEncoder(),localParts=[],centralParts=[];let localOffset=0;
+ // Use a fixed valid DOS timestamp (1980-01-01) for broad Windows compatibility.
+ const dosTime=0,dosDate=33;
+ for(const file of files){
+  const filename=encoder.encode(String(file.path||'Evidence'));
+  if(filename.length>65535)throw new Error('An evidence filename is too long to place in a ZIP archive.');
+  const data=new Uint8Array(await file.blob.arrayBuffer());
+  if(data.length>0xFFFFFFFF || localOffset>0xFFFFFFFF)throw new Error('Evidence is too large for a standard ZIP archive.');
+  const crc=zipCrc32(data);
+  const local=zipHeader(30);const lv=new DataView(local.buffer);
+  zipWrite32(lv,0,0x04034b50);zipWrite16(lv,4,20);zipWrite16(lv,6,0x0800);
+  zipWrite16(lv,8,0);zipWrite16(lv,10,dosTime);zipWrite16(lv,12,dosDate);
+  zipWrite32(lv,14,crc);zipWrite32(lv,18,data.length);zipWrite32(lv,22,data.length);
+  zipWrite16(lv,26,filename.length);zipWrite16(lv,28,0);
+  localParts.push(local,filename,data);
+
+  const central=zipHeader(46);const cv=new DataView(central.buffer);
+  zipWrite32(cv,0,0x02014b50);zipWrite16(cv,4,20);zipWrite16(cv,6,20);
+  zipWrite16(cv,8,0x0800);zipWrite16(cv,10,0);zipWrite16(cv,12,dosTime);zipWrite16(cv,14,dosDate);
+  zipWrite32(cv,16,crc);zipWrite32(cv,20,data.length);zipWrite32(cv,24,data.length);
+  zipWrite16(cv,28,filename.length);zipWrite16(cv,30,0);zipWrite16(cv,32,0);
+  zipWrite16(cv,34,0);zipWrite16(cv,36,0);zipWrite32(cv,38,0);zipWrite32(cv,42,localOffset);
+  centralParts.push(central,filename);
+  localOffset+=local.length+filename.length+data.length;
+ }
+ const centralDirectory=zipConcat(centralParts);
+ if(localOffset>0xFFFFFFFF || centralDirectory.length>0xFFFFFFFF)throw new Error('Evidence archive exceeds the standard ZIP size limit.');
+ const end=zipHeader(22);const ev=new DataView(end.buffer);
+ zipWrite32(ev,0,0x06054b50);zipWrite16(ev,4,0);zipWrite16(ev,6,0);
+ zipWrite16(ev,8,files.length);zipWrite16(ev,10,files.length);
+ zipWrite32(ev,12,centralDirectory.length);zipWrite32(ev,16,localOffset);zipWrite16(ev,20,0);
+ return new Blob([zipConcat(localParts),centralDirectory,end],{type:'application/zip'});
+}
+async function downloadAllEvidenceZip(){
+ const files=[];
+ sections.forEach((section,si)=>section.items.forEach((question,qi)=>{
+  const id=String(sections.slice(0,si).reduce((n,x)=>n+x.items.length,0)+qi+1);
+  const entries=evidenceData[id]||[];if(!entries.length)return;
+  const folder='Social_Audit_Evidence/'; // All evidence files are stored together in this single folder.
+  entries.forEach((entry,ei)=>{
+   if(entry.kind==='photo-document'&&Array.isArray(entry.pages)){
+    entry.pages.forEach((page,pi)=>files.push({path:folder+'Q'+String(document.querySelector('.item[data-index="'+id+'"]')?.dataset.globalNumber||id).replace('D','Dormitory_')+'_'+evidenceDownloadName(id,page,ei,pi),blob:page.blob}));
+   }else files.push({path:folder+'Q'+String(document.querySelector('.item[data-index="'+id+'"]')?.dataset.globalNumber||id).replace('D','Dormitory_')+'_'+evidenceDownloadName(id,entry,ei),blob:entry.blob});
+  });
+ }));
+ if(!files.length){alert('There is no evidence to download for this audit yet.');return}
+ const zip=await makeEvidenceZip(files);
+ const factory=safeFilePart(document.getElementById('factory')?.value||'Audit');
+ triggerBlobDownload(zip,'Social_Audit_Evidence_'+factory+'.zip');
+}
+function openGallery(){
+ const modal=document.getElementById('galleryModal'),content=document.getElementById('galleryContent');
+ content.replaceChildren();
+ let totalFiles=0,totalPhotos=0,totalDocs=0;
+ sections.forEach((section,si)=>{
+  const secEl=document.createElement('section');secEl.className='gallery-section';
+  let sectionHasFiles=false;
+  const h=document.createElement('h3');h.textContent=section.title+(section.dorm?' (optional section)':'');secEl.appendChild(h);
+  let globalIndex=0;
+  // Checklist item data-index is the sequential index used by the saved evidence store.
+  section.items.forEach((question,qi)=>{
+   globalIndex++;
+   const id=String(sections.slice(0,si).reduce((n,s)=>n+s.items.length,0)+qi+1);
+   const files=evidenceData[id]||[];
+   if(!files.length)return;
+   sectionHasFiles=true;
+   totalFiles+=files.length;
+   const q=document.createElement('div');q.className='gallery-question';
+   const qt=document.createElement('div');qt.className='gallery-question-title';qt.textContent=(section.dorm?qi+1:(sections.slice(0,si).reduce((n,s)=>n+s.items.length,0)+qi+1))+'. '+question;q.appendChild(qt);
+   const grid=document.createElement('div');grid.className='gallery-files';
+   files.forEach(entry=>{
+    const card=document.createElement('div');card.className='gallery-file';
+    const grouped=entry.kind==='photo-document'&&Array.isArray(entry.pages);
+    const isImage=(entry.type||'').startsWith('image/');
+    if(grouped){
+     totalDocs++;totalPhotos+=entry.pages.length;
+     const strip=document.createElement('div');strip.className='gallery-page-strip';
+     entry.pages.forEach((page,pi)=>{const img=document.createElement('img');img.alt='Page '+(pi+1);img.src=URL.createObjectURL(page.blob);strip.appendChild(img)});
+     card.appendChild(strip);
+    }else if(isImage){
+     totalPhotos++;
+     const img=document.createElement('img');img.alt=entry.name;img.src=URL.createObjectURL(entry.blob);card.appendChild(img);
+    }else totalDocs++;
+    const fn=document.createElement('div');fn.className='gallery-file-name';fn.textContent=entry.name+(grouped?' · '+entry.pages.length+' pages':'');card.appendChild(fn);
+    const meta=document.createElement('div');meta.className='gallery-file-meta';meta.textContent=(grouped?'Multi-page photo document':(isImage?'Photo':'Document'))+' · '+(grouped?entry.pages.length+' captured page(s)':formatBytes(entry.blob?.size||0));card.appendChild(meta);
+    const actions=document.createElement('div');actions.className='gallery-actions';
+    const entryIndex=files.indexOf(entry);
+    if(grouped){
+     entry.pages.forEach((page,pi)=>actions.appendChild(makeGalleryButton('View page '+(pi+1),()=>openEvidenceFile(page,false))));
+     entry.pages.forEach((page,pi)=>actions.appendChild(makeGalleryButton('Download page '+(pi+1),()=>openEvidenceFile(page,true,evidenceDownloadName(id,page,entryIndex,pi)))));
+    }else{
+     if(isImage||(entry.type||'')==='application/pdf')actions.appendChild(makeGalleryButton('Open / View',()=>openEvidenceFile(entry,false)));
+     actions.appendChild(makeGalleryButton('Download',()=>openEvidenceFile(entry,true,evidenceDownloadName(id,entry,entryIndex))));
+    }
+    card.appendChild(actions);grid.appendChild(card);
+   });
+   q.appendChild(grid);secEl.appendChild(q);
+  });
+  if(sectionHasFiles)content.appendChild(secEl);
+ });
+ document.getElementById('gallerySummary').textContent=totalFiles+' attachment(s) · '+totalPhotos+' photo(s) · '+totalDocs+' document(s)';
+ if(!totalFiles){const empty=document.createElement('div');empty.className='gallery-empty';empty.textContent='No evidence has been uploaded yet. Select Yes on a checklist item to add photos or documents.';content.appendChild(empty)}
+ modal.hidden=false;
+}
+document.getElementById('galleryBtn').addEventListener('click',openGallery);
+document.getElementById('downloadAllEvidenceBtn').addEventListener('click',downloadAllEvidenceZip);
+document.getElementById('closeGalleryBtn').addEventListener('click',()=>{document.getElementById('galleryModal').hidden=true});
+document.getElementById('galleryModal').addEventListener('click',e=>{if(e.target.id==='galleryModal')e.currentTarget.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('galleryModal').hidden=true});
+
+
+function bytesToBase64(buffer){
+ const bytes=new Uint8Array(buffer);let binary='';
+ const chunk=0x8000;
+ for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+chunk,bytes.length)));
+ return btoa(binary);
+}
+function base64ToBlob(base64,type){
+ const binary=atob(base64);const bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new Blob([bytes],{type:type||'application/octet-stream'});
+}
+async function exportFactoryBackup(){
+ const btn=document.getElementById('backupBtn');
+ btn.disabled=true;btn.textContent='Preparing backup...';
+ try{
+  await saveAll(false);
+  const items={};
+  for(const [id,files] of Object.entries(evidenceData)){
+   items[id]=[];
+   for(const entry of files){
+    if(entry.kind==='photo-document'&&Array.isArray(entry.pages)){
+     const pages=[];
+     for(const page of entry.pages){const pageBlob=page.blob instanceof Blob?page.blob:new Blob([page.blob],{type:page.type||'image/jpeg'});pages.push({name:page.name,type:page.type||pageBlob.type||'image/jpeg',data:bytesToBase64(await pageBlob.arrayBuffer())})}
+     items[id].push({kind:'photo-document',name:entry.name,type:entry.type,caption:entry.caption||'',pages});
+    }else{
+     const blob=entry.blob instanceof Blob?entry.blob:new Blob([entry.blob],{type:entry.type||'application/octet-stream'});
+     items[id].push({name:entry.name,type:entry.type||blob.type||'application/octet-stream',caption:entry.caption||'',lastModified:entry.lastModified||0,data:bytesToBase64(await blob.arrayBuffer())});
+    }
+   }
+  }
+  const payload={format:'offline-audit-checklist-backup',version:1,createdAt:new Date().toISOString(),form:collect(),evidence:items};
+  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  const factory=(document.getElementById('factory').value||'Factory').trim().replace(/[^\w.-]+/g,'_');
+  const date=(document.getElementById('auditStart').value||new Date().toISOString().slice(0,10));
+  a.href=url;a.download='Audit_Backup_'+factory+'_'+date+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  document.getElementById('saveStatus').textContent='Complete backup downloaded. Keep this JSON file safe; it contains all checklist entries and evidence.';
+ }catch(err){
+  document.getElementById('saveStatus').textContent='Backup could not be created: '+(err.message||'Unknown error');
+ }finally{btn.disabled=false;btn.textContent='Export Complete Backup'}
+}
+async function serializeEvidenceMap(source){const items={};for(const [id,files] of Object.entries(source||{})){items[id]=[];for(const entry of files||[]){if(entry.kind==='photo-document'&&Array.isArray(entry.pages)){const pages=[];for(const pg of entry.pages){const blob=pg.blob instanceof Blob?pg.blob:new Blob([pg.blob],{type:pg.type||'image/jpeg'});pages.push({name:pg.name,type:pg.type,data:bytesToBase64(await blob.arrayBuffer())})}items[id].push({kind:'photo-document',name:entry.name,type:entry.type,caption:entry.caption||'',pages})}else{const blob=entry.blob instanceof Blob?entry.blob:new Blob([entry.blob],{type:entry.type||'application/octet-stream'});items[id].push({name:entry.name,type:entry.type,caption:entry.caption||'',data:bytesToBase64(await blob.arrayBuffer())})}}}return items}
+async function exportCompleteBackup(){const btn=document.getElementById('backupBtn');btn.disabled=true;btn.textContent='Preparing all-factory backup...';try{await saveAll(false);const list=readAuditIndex();const audits=[];for(const entry of list){const saved=await dbGet(entry.id);let form=saved?.form||null;try{form=form||JSON.parse(localStorage.getItem(formStorageKey(entry.id))||'null')}catch(e){}if(!form)continue;const evidence=await serializeEvidenceMap(saved?.evidence||{});audits.push({id:entry.id,name:entry.name,form,evidence})}const payload={format:'social-audit-comprehensive-all-factories',version:1,createdAt:new Date().toISOString(),audits};const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});triggerBlobDownload(blob,'Social_Audit_All_Factories_Backup_'+new Date().toISOString().slice(0,10)+'.json');document.getElementById('saveStatus').textContent='Complete backup downloaded: '+audits.length+' factory audit(s), including evidence.'}catch(e){document.getElementById('saveStatus').textContent='Complete backup failed: '+(e.message||e)}finally{btn.disabled=false;btn.textContent='Export Complete Backup'}}
+async function restoreAllFactories(payload){const restored=[];for(const audit of payload.audits||[]){const evidence={};for(const [id,files] of Object.entries(audit.evidence||{})){evidence[id]=[];for(const f of files||[]){if(f.kind==='photo-document'&&Array.isArray(f.pages)){const pages=f.pages.map(pg=>({name:pg.name||'Page.jpg',type:pg.type||'image/jpeg',blob:base64ToBlob(pg.data||'',pg.type)}));evidence[id].push({kind:'photo-document',name:f.name||'Photo Document',type:'application/x-audit-photo-document',caption:f.caption||'',pages})}else evidence[id].push({name:f.name||'Evidence file',type:f.type||'application/octet-stream',caption:f.caption||'',blob:base64ToBlob(f.data||'',f.type)});}}await dbPut({form:audit.form,evidence},audit.id);localStorage.setItem(formStorageKey(audit.id),JSON.stringify(audit.form));restored.push({id:audit.id,name:audit.name||audit.form?.meta?.factory||'Factory Audit',date:audit.form?.meta?.auditStart||'',updated:new Date().toISOString()})}writeAuditIndex(restored);if(restored.length)await loadAudit(restored[0].id);return restored.length}
+async function importCompleteBackup(file){
+ if(!file)return;
+ if(!confirm('Restore this backup? The current checklist and evidence on this device will be replaced by the contents of the selected backup. Export a backup of the current audit first if you need to keep it.'))return;
+ const status=document.getElementById('saveStatus');
+ status.textContent='Reading backup...';
+ try{
+  const payload=JSON.parse(await file.text());
+  if(payload.format==='social-audit-comprehensive-all-factories'&&payload.version===1&&Array.isArray(payload.audits)){const count=await restoreAllFactories(payload);status.textContent='Complete backup restored: '+count+' factory audit(s), including evidence.';return}
+  if(payload.format!=='offline-audit-checklist-backup'||payload.version!==1||!payload.form||!payload.evidence)throw new Error('This is not a supported audit backup file.');
+  const restored={};
+  for(const [id,files] of Object.entries(payload.evidence)){
+   if(!Array.isArray(files))continue;
+   restored[id]=[];
+  for(const f of files){
+   if(f.kind==='photo-document'&&Array.isArray(f.pages)){
+    const pages=f.pages.map(pg=>({name:String(pg.name||'Page.jpg'),type:String(pg.type||'image/jpeg'),blob:base64ToBlob(pg.data||'',pg.type||'image/jpeg')}));
+    restored[id].push({kind:'photo-document',name:String(f.name||'Photo Document'),type:'application/x-audit-photo-document',caption:String(f.caption||''),pages});
+   }else restored[id].push({name:String(f.name||'Evidence file'),type:String(f.type||'application/octet-stream'),caption:String(f.caption||''),blob:base64ToBlob(f.data||'',f.type)});
+  }
+  }
+  // Persist evidence first; then update the visible form.
+  await dbPut({form:payload.form,evidence:restored});
+  evidenceData=restored;Object.keys(captureDrafts).forEach(k=>delete captureDrafts[k]);
+  document.querySelectorAll('[data-meta]').forEach(x=>x.value='');
+  document.querySelectorAll('input[data-answer]').forEach(x=>x.checked=false);
+  document.querySelectorAll('[data-remark]').forEach(x=>x.value='');
+  apply(payload.form);
+  Object.keys(evidenceData).forEach(renderEvidence);
+  updateAllEvidenceVisibility();
+  saveText(false);
+  const n=Object.values(evidenceData).reduce((sum,arr)=>sum+arr.length,0);
+  status.textContent='Backup restored successfully: checklist details and '+n+' evidence file(s) loaded.';
+ }catch(err){
+  status.textContent='Could not restore backup: '+(err.message||'Unknown error');
+ }
+}
+document.getElementById('backupBtn').addEventListener('click',exportCompleteBackup);document.getElementById('factoryBackupBtn').addEventListener('click',exportFactoryBackup);
+document.getElementById('restoreBtn').addEventListener('click',()=>document.getElementById('restoreFile').click());
+document.getElementById('restoreFile').addEventListener('change',async e=>{
+ await importCompleteBackup(e.target.files?.[0]);e.target.value='';
+});
+
+
+function readAuditIndex(){try{return JSON.parse(localStorage.getItem(auditIndexKey)||'[]')}catch(e){return []}}
+function writeAuditIndex(list){localStorage.setItem(auditIndexKey,JSON.stringify(list))}
+function updateAuditIndex(form=collect()){
+ const list=readAuditIndex();const ix=list.findIndex(x=>x.id===activeAuditId);
+ const entry={id:activeAuditId,name:(form.meta?.factory||'').trim()||'Untitled Factory Audit',date:form.meta?.auditStart||'',updated:new Date().toISOString()};
+ if(ix>=0)list[ix]=entry;else list.unshift(entry);
+ writeAuditIndex(list);
+}
+function blankForm(){
+ return {meta:{factory:'',auditStart:'',auditEnd:'',leadAuditor:'',teamAuditor:'',auditNotification:'',windowStart:'',windowEnd:'',scopeFrom:'',scopeTo:'',auditStandard:'',auditType:'',manDays:'',sampleSize:'',auditStatus:'Draft'},answers:{}};
+}
+function clearVisibleForm(){
+ // Reset every user-editable field, not only the audit header and Yes/No answers.
+ // Question detail fields, monthly tables, dynamic rows, final remarks and selects
+ // were previously left in the DOM and therefore survived a Clear All operation.
+ document.querySelectorAll('input, textarea, select').forEach(el=>{
+  if(el.type==='radio'||el.type==='checkbox') el.checked=false;
+  else if(el.type==='file') el.value='';
+  else if(el.tagName==='SELECT') el.selectedIndex=0;
+  else if(!['button','submit','reset'].includes(el.type)) el.value='';
+ });
+ document.querySelectorAll('[data-meta],[data-detail-field],[data-remark],[data-final-remark]').forEach(el=>{
+  if(el.type==='radio'||el.type==='checkbox')el.checked=false;
+  else if(el.tagName==='SELECT')el.selectedIndex=0;
+  else if(el.type==='file')el.value='';
+  else el.value='';
+ });
+ evidenceData={};Object.keys(captureDrafts).forEach(k=>delete captureDrafts[k]);
+ document.querySelectorAll('[data-evidence-list],[data-capture-preview]').forEach(x=>x.replaceChildren());
+ document.querySelectorAll('[data-capture-status]').forEach(x=>x.textContent='');
+ document.querySelectorAll('[data-finish-capture]').forEach(x=>x.style.display='none');
+ document.querySelectorAll('textarea').forEach(autoFitTextarea);
+ updateStats();updateAllEvidenceVisibility();fitAllTextareas();
+}
+async function loadAudit(id){
+ activeAuditId=id;localStorage.setItem(activeAuditKey,id);
+ clearVisibleForm();
+ let saved=await dbGet(id);
+ if(!saved && id==='audit_default'){
+  // Migrate the previous single-audit record into the new multi-audit structure.
+  const legacy=await dbGet('current');
+  if(legacy){saved=legacy;await dbPut(legacy,id);await dbClear('current')}
+ }
+ // Prefer the latest synchronous per-audit form snapshot over IndexedDB's form copy.
+ // A mobile browser can interrupt an asynchronous IndexedDB write during Back/close.
+ let fastForm=null;
+ try{
+  fastForm=JSON.parse(localStorage.getItem(formStorageKey(id))||'null');
+  if(!fastForm&&id==='audit_default')fastForm=JSON.parse(localStorage.getItem(storageKey)||'null');
+ }catch(e){}
+ if(saved){
+  apply(fastForm||saved.form||blankForm());
+  evidenceData=saved.evidence||{};
+  Object.keys(evidenceData).forEach(renderEvidence);
+ }else if(fastForm){
+  // Critical recovery path: localStorage may have the latest form even if IndexedDB
+  // was unavailable, interrupted, or never created a record on this device.
+  apply(fastForm);
+  evidenceData={};
+ }else{
+  apply(blankForm());evidenceData={};
+ }
+ updateAllEvidenceVisibility();updateAuditIndex(collect());renderAuditList();
+ document.getElementById('saveStatus').textContent=fastForm?'Form restored from this device: '+(collect().meta.factory||'Untitled audit'):'Active audit: '+(collect().meta.factory||'New factory audit');
+}
+async function createNewAudit(){
+ const name=prompt('Enter the factory / company name for the new audit:');
+ if(name===null)return;
+ await saveAll(false);
+ const id='audit_'+(window.crypto?.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(16).slice(2));
+ activeAuditId=id;localStorage.setItem(activeAuditKey,id);
+ clearVisibleForm();
+ document.getElementById('factory').value=name.trim();
+ const today=new Date();document.getElementById('auditStart').value=today.toISOString().slice(0,10);
+ saveText(false);await saveAll(false);renderAuditList();
+ document.getElementById('managerModal').hidden=true;
+ document.getElementById('saveStatus').textContent='New audit created for '+(name.trim()||'Untitled Factory Audit')+'.';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+async function switchAudit(id){
+ if(id===activeAuditId){document.getElementById('managerModal').hidden=true;return}
+ await saveAll(false);
+ await loadAudit(id);
+ document.getElementById('managerModal').hidden=true;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+async function deleteAudit(id){
+ const entry=readAuditIndex().find(x=>x.id===id);
+ if(!confirm('Delete the audit "'+(entry?.name||'Selected audit')+'", including all its saved photos and documents? This cannot be undone.'))return;
+ await dbClear(id);
+ try{localStorage.removeItem(formStorageKey(id));}catch(e){}
+ const list=readAuditIndex().filter(x=>x.id!==id);writeAuditIndex(list);
+ if(id===activeAuditId){
+  const next=list[0]?.id;
+  if(next)await loadAudit(next);
+  else await createNewAuditFromManager();
+ }
+ renderAuditList();
+}
+async function createNewAuditFromManager(){
+ const id='audit_'+(window.crypto?.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(16).slice(2));
+ activeAuditId=id;localStorage.setItem(activeAuditKey,id);clearVisibleForm();
+ await saveAll(false);renderAuditList();
+}
+function renderAuditList(){
+ const host=document.getElementById('auditList');if(!host)return;host.replaceChildren();
+ const list=readAuditIndex();
+ if(!list.length){const empty=document.createElement('div');empty.className='gallery-empty';empty.textContent='No saved factory audits yet. Click New Factory Audit to begin.';host.appendChild(empty);return}
+ list.forEach(entry=>{
+  const row=document.createElement('div');row.className='gallery-file';row.style.display='flex';row.style.alignItems='center';row.style.justifyContent='space-between';row.style.gap='12px';row.style.marginBottom='9px';
+  const info=document.createElement('div');info.style.flex='1';
+  const name=document.createElement('div');name.className='gallery-file-name';name.textContent=entry.name+(entry.id===activeAuditId?' · CURRENT AUDIT':'');info.appendChild(name);
+  const meta=document.createElement('div');meta.className='gallery-file-meta';meta.textContent=(entry.date?'Audit date: '+entry.date+' · ':'')+'Last saved: '+new Date(entry.updated).toLocaleString();info.appendChild(meta);
+  const actions=document.createElement('div');actions.className='gallery-actions';
+  const open=document.createElement('button');open.className=entry.id===activeAuditId?'primary':'secondary';open.textContent=entry.id===activeAuditId?'Currently Open':'Open / Continue';open.disabled=entry.id===activeAuditId;open.addEventListener('click',()=>switchAudit(entry.id));actions.appendChild(open);
+  const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.addEventListener('click',()=>deleteAudit(entry.id));actions.appendChild(del);
+  row.append(info,actions);host.appendChild(row);
+ });
+}
+document.getElementById('managerBtn').addEventListener('click',()=>{updateAuditIndex(collect());renderAuditList();document.getElementById('managerModal').hidden=false});
+document.getElementById('closeManagerBtn').addEventListener('click',()=>document.getElementById('managerModal').hidden=true);
+document.getElementById('newAuditBtn').addEventListener('click',createNewAudit);
+document.getElementById('managerModal').addEventListener('click',e=>{if(e.target.id==='managerModal')e.currentTarget.hidden=true});
+
+async function restore(){
+ try{
+  await loadAudit(activeAuditId);
+  document.getElementById('saveStatus').textContent='Restored from this browser: '+(collect().meta.factory||'New factory audit')+'.';
+ }catch(e){
+  try{apply(JSON.parse(localStorage.getItem(storageKey)||'null'));updateAllEvidenceVisibility()}catch(ignore){updateStats()}
+  document.getElementById('saveStatus').textContent='Could not access local audit storage. Checklist text may still be restored.';
+ }
+}
+
+// Restore the active audit every time the installed app/page opens.
+restore();
+
+// V7 Google Drive connection test. Access tokens are memory-only and never persisted.
+(function(){
+ const SCOPE='https://www.googleapis.com/auth/drive.file';
+ const $=id=>document.getElementById(id);
+ let tokenClient=null, accessToken=null, pickerReady=false, selectedFolder=null, appFolder=null;
+ const status=(msg)=>{$('cloudStatus').textContent=msg};
+ const setButtons=()=>{$('cloudPickFolderBtn').disabled=!accessToken;$('cloudTestBtn').disabled=!accessToken||!selectedFolder};
+ function loadScript(src){return new Promise((resolve,reject)=>{const existing=[...document.scripts].find(x=>x.src===src);if(existing){if(existing.dataset.loaded==='1')return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return}const el=document.createElement('script');el.src=src;el.async=true;el.onload=()=>{el.dataset.loaded='1';resolve()};el.onerror=reject;document.head.appendChild(el)})}
+ function config(){return {clientId:$('cloudClientId').value.trim(),apiKey:$('cloudApiKey').value.trim(),projectNumber:$('cloudProjectNumber').value.trim()}}
+ function valid(){const c=config();if(!c.clientId||!c.apiKey||!/^\d+$/.test(c.projectNumber)){status('Please enter the OAuth Client ID, API key and numeric Project Number.');return false}return true}
+ try{const c=JSON.parse(localStorage.getItem('socialAuditV7GoogleConfig')||'{}');$('cloudClientId').value=c.clientId||'';$('cloudApiKey').value=c.apiKey||'';$('cloudProjectNumber').value=c.projectNumber||''}catch(e){}
+ $('cloudSaveConfig').addEventListener('click',()=>{if(!valid())return;localStorage.setItem('socialAuditV7GoogleConfig',JSON.stringify(config()));status('Connection settings saved in this browser. API key and client ID are public app identifiers; no access token is stored.');});
+ $('cloudConnectBtn').addEventListener('click',async()=>{if(!valid())return;localStorage.setItem('socialAuditV7GoogleConfig',JSON.stringify(config()));try{status('Loading Google sign-in…');await loadScript('https://accounts.google.com/gsi/client');await loadScript('https://apis.google.com/js/api.js');await new Promise((resolve,reject)=>{if(window.gapi){gapi.load('picker',resolve);return}reject(new Error('Google API library did not load'))});pickerReady=true;tokenClient=google.accounts.oauth2.initTokenClient({client_id:config().clientId,scope:SCOPE,callback:(response)=>{if(response.error){status('Google sign-in failed: '+response.error);return}accessToken=response.access_token;status('Google sign-in successful. Token is held only in memory. Next, select your existing Social_Audit_Sync_Data folder.');setButtons()}});tokenClient.requestAccessToken({prompt:'consent'});}catch(e){status('Could not initialize Google sign-in: '+(e.message||e));}});
+ $('cloudPickFolderBtn').addEventListener('click',()=>{if(!accessToken||!pickerReady)return;const view=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMode(google.picker.DocsViewMode.LIST);const picker=new google.picker.PickerBuilder().setAppId(config().projectNumber).setDeveloperKey(config().apiKey).setOAuthToken(accessToken).setOrigin(window.location.origin).addView(view).setTitle('Select your Social_Audit_Sync_Data folder').setCallback(async data=>{if(data.action!==google.picker.Action.PICKED)return;const doc=data[google.picker.Response.DOCUMENTS][0];selectedFolder={id:doc.id,name:doc.name};appFolder=null;status('Selected folder: '+doc.name+'\\nFolder ID received. Click “Test create / read / delete” to verify access and create a dedicated V7_App_Data subfolder.');setButtons()}).build();picker.setVisible(true)});
+ async function drive(path,options={}){const res=await fetch('https://www.googleapis.com/drive/v3/'+path,{...options,headers:{Authorization:'Bearer '+accessToken,...(options.headers||{})}});if(!res.ok){let body='';try{body=await res.text()}catch(e){}throw new Error('Drive API '+res.status+': '+body.slice(0,700))}if(res.status===204)return null;return res.json()}
+ $('cloudTestBtn').addEventListener('click',async()=>{if(!selectedFolder||!accessToken)return;const btn=$('cloudTestBtn');btn.disabled=true;try{status('Checking selected folder and creating the V7 test area…');const savedFolderId=localStorage.getItem('socialAuditV7AppFolderId');if(savedFolderId){try{appFolder=await drive('files/'+encodeURIComponent(savedFolderId)+'?fields=id,name,mimeType')}catch(e){appFolder=null}}if(!appFolder){appFolder=await drive('files?fields=id,name,mimeType',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'V7_App_Data',mimeType:'application/vnd.google-apps.folder',parents:[selectedFolder.id]})});localStorage.setItem('socialAuditV7AppFolderId',appFolder.id)}status('V7_App_Data folder ready. Creating a temporary test file…');const payload={test:'Google Drive connection test',createdAt:new Date().toISOString(),app:'Social Audit Checklist V7'};const created=await drive('files?fields=id,name,mimeType',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'V7_Connection_Test.json',mimeType:'application/json',parents:[appFolder.id]})});const uploaded=await fetch('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(created.id)+'?uploadType=media',{method:'PATCH',headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!uploaded.ok)throw new Error('Test file upload failed: '+uploaded.status+' '+(await uploaded.text()).slice(0,500));const read=await drive('files/'+encodeURIComponent(created.id)+'?alt=media');const text=typeof read==='string'?read:JSON.stringify(read);if(!text.includes('Google Drive connection test'))throw new Error('Test file read-back did not match expected content.');await drive('files/'+encodeURIComponent(created.id),{method:'DELETE'});status('SUCCESS: Google sign-in works, the selected parent folder is accessible, V7_App_Data was created/located, and a test file was created, read back and deleted.\\n\\nSelected folder: '+selectedFolder.name+'\\nV7 folder ID: '+appFolder.id+'\\nTemporary test file: deleted.\\n\\nNo audit data or evidence was uploaded.');}catch(e){status('Drive test did not complete: '+(e.message||e)+'\\n\\nNo existing audit data has been changed. Please share the error text (remove any IDs if you prefer).')}finally{btn.disabled=!selectedFolder||!accessToken}});
+ $('cloudDisconnectBtn').addEventListener('click',()=>{if(accessToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(accessToken,()=>{});accessToken=null;tokenClient=null;selectedFolder=null;appFolder=null;setButtons();status('Disconnected. Access token cleared from memory. Saved configuration remains on this device.')});
+})();
+
+
+</script>
+<script>
+(function(){
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(err){
+        console.warn('Offline app setup could not be completed:', err);
+      });
+    });
+  }
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().then(function(granted){
+      var el = document.getElementById('saveStatus');
+      if (el && granted) el.textContent = 'Audit storage protection enabled on this device.';
+    }).catch(function(){});
+  }
+})();
+</script>
+
+</body></html>
