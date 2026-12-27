@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 .cloud-panel{border:2px solid #0e7490;background:#f0fdfa}.cloud-panel h2{color:#0f3b52}.cloud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}.cloud-grid label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}.cloud-grid input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:7px}.cloud-status{padding:10px;background:#fff;border:1px solid #cbd5e1;border-radius:7px;white-space:pre-wrap;margin-top:10px;font-size:13px}.cloud-actions{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <section class="panel cloud-panel" id="cloudSetupPanel">
- <h2 style="margin-top:0">Google Drive Sync – V7.4 – Automatic Save & Sync</h2>
+ <h2 style="margin-top:0">Google Drive Sync – V7.4.1 – Safe Automatic Save & Sync</h2>
  <p class="stats">Controlled two-way sync for the active audit. Local IndexedDB remains the working copy. Sync compares both devices against a shared baseline; simultaneous changes are flagged as conflicts and are never silently overwritten.</p>
  <div class="cloud-grid">
   <div><label for="cloudClientId">OAuth Client ID</label><input id="cloudClientId" type="text" autocomplete="off" placeholder="Paste your Web application Client ID"></div>
@@ -921,7 +921,7 @@ restore();
 
 
 </script>
-<script src="./drive-sync.js?v=7.4.0" defer></script>
+<script src="./drive-sync.js?v=7.4.1" defer></script>
 <script>
 (function(){
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

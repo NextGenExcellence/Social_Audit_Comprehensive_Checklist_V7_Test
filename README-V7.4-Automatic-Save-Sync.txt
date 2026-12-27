@@ -41,3 +41,12 @@ PASS CRITERIA
 - Evidence remains available on both devices after sync.
 
 Do not use live factory audit data until all sections pass.
+
+
+V7.4.1 SAFETY CORRECTION
+- Drive connection test now only locates V7_App_Data and creates/reads/deletes a temporary test file. It does not start Sync Now.
+- Google sign-in may start a safe comparison only after a previously authorised app folder is reconnected.
+- Safe comparison restores a cloud snapshot automatically only when the local version matches its shared baseline and has no local dirty marker. If both sides changed, it reports CONFLICT and performs no upload or restore.
+- Manual Restore from the cloud backup list still asks for confirmation.
+- Automatic local save and 30-second debounced cloud upload remain.
+- Keep using SYNC TEST FACTORY until all two-device tests pass. Export both device versions before deployment.
